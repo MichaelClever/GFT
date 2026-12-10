@@ -118,7 +118,7 @@ export function ProductCard({ title, imageSrc, description, howToPlayVideoUrl, d
                 className={`bg-[#0a0502] px-4 py-4 md:px-6 text-center shadow-inner flex flex-col justify-center items-center h-[5.5rem] md:h-[6.5rem] ${titlePopupText ? 'cursor-pointer hover:bg-[#1a0f0a] transition-colors relative group' : ''}`}
                 onClick={() => { if (titlePopupText) setIsTitlePopupOpen(true); }}
             >
-                <h3 className="font-cinzel text-xl md:text-2xl font-bold text-[#f3e5ab] drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] leading-tight flex flex-col items-center justify-center">
+                <h2 className="font-cinzel text-xl md:text-2xl font-bold text-[#f3e5ab] drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] leading-tight flex flex-col items-center justify-center">
                     {(title.includes(' - ') || title.includes(': ')) ? (
                         <>
                             <span>{title.includes(' - ') ? title.split(' - ')[0] : title.split(': ')[0] + ':'}</span>
@@ -129,7 +129,7 @@ export function ProductCard({ title, imageSrc, description, howToPlayVideoUrl, d
                     ) : (
                         <span>{title}</span>
                     )}
-                </h3>
+                </h2>
                 {(selectedVariant?.price || price) && (
                     <div className="text-[#d4af37] font-lora font-bold text-lg mt-1 tracking-wide">
                         ${selectedVariant ? selectedVariant.price : price}
