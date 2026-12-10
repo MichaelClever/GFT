@@ -30,7 +30,7 @@ export function Footer() {
                     <p className="text-[#f1e5d1]">
                         Phones: <a href="tel:641-954-5443" className="hover:text-white transition-colors">641-954-5443</a>, <a href="tel:800-289-2377" className="hover:text-white transition-colors">800-289-2377</a>
                     </p>
-                    <p className="mt-4 text-[#8c6a1d] leading-snug">
+                    <p className="mt-4 text-[#a87d21] leading-snug">
                         Accelerated Learning Foundation<br />
                         402 N. 3rd Street, Fairfield, Iowa 52556
                     </p>
