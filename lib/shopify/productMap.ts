@@ -50,7 +50,7 @@ export const products: Product[] = [
     handle: "on-sets-the-game-of-set-theory",
     price: "30.00",
     category: "Math",
-    image: "/onsets.png",
+    image: "/onsets.jpeg",
     description: "ON-SETS: The Game of Set Theory by Layman E. Allen (University of Michigan), Peter Kugel (M.I.T.) and Martin Owens (Mitre Corporation) is a Resource Allocation Game that explores the concepts considered to be the foundation for the whole of mathematics as well as the framework for the mathematical theory of infinity. ON-SETS explores basic set theory functions of union, intersection, difference of sets, complement of a set, set identity, set inclusion and the null and universal sets while interacting with an evolving situation where players must constantly consider the full range of potential solutions as well as any immediate solutions to win. Designed by university professors, it combines the strategic complexity of chess with the bluffing and intrigue of poker. ON-SETS is suitable for grades four through intelligent adults and becomes more challenging and sophisticated as players develop knowledge and strategic skills."
   },
   {
