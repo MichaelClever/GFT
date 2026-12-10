@@ -126,7 +126,7 @@ export function GFTSearchWidget() {
                                 <div className="flex flex-col space-y-4">
                                     <div className="flex items-center gap-3 mb-2 border-b border-[#8c6a1d]/30 pb-4">
                                         <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#1a2d48] to-[#0a1526] border border-[#d4af37]/50 flex items-center justify-center shrink-0">
-                                            <img src="/thinker.png" alt="GFT AI" className="w-4 h-auto sepia-[0.3] brightness-125" />
+                                            <img src="/thinker.webp" alt="GFT AI" className="w-4 h-auto sepia-[0.3] brightness-125" />
                                         </div>
                                         <h3 className="font-cinzel font-bold text-[#f3e5ab] tracking-wider text-lg">GFT Guide</h3>
                                     </div>

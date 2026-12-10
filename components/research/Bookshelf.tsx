@@ -108,7 +108,7 @@ export function Bookshelf() {
                                             {/* Top of Spine (Right side when rotated) */}
                                             {book.hasIcon && (
                                                 <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full border border-[#d4af37] flex items-center justify-center bg-black/40 shadow-[0_0_10px_rgba(212,175,55,0.4)] shrink-0 mr-3 transform -rotate-90">
-                                                    <img src="/thinker.png" alt="Icon" className="w-4 sm:w-5 h-auto sepia-[0.3] brightness-125" />
+                                                    <img src="/thinker.webp" alt="Icon" className="w-4 sm:w-5 h-auto sepia-[0.3] brightness-125" />
                                                 </div>
                                             )}
                                             

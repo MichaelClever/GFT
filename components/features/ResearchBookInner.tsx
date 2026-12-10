@@ -98,7 +98,7 @@ export function ResearchBookInner() {
                     <div className="h-full w-full flex flex-col items-center justify-center text-[#fdf5d3] text-center px-4 relative z-10">
                         {/* Central bold graphical logo */}
                         <div className="relative w-28 h-28 rounded-full border-[3px] border-[#d4af37] flex items-center justify-center mb-10 shadow-[0_0_20px_rgba(212,175,55,0.6)] bg-black/60 backdrop-blur-sm z-10">
-                            <img src="/thinker.png" alt="Thinker Centerpiece" className="h-20 w-auto drop-shadow-[0_4px_6px_rgba(0,0,0,0.8)] brightness-110 sepia-[0.4]" />
+                            <img src="/thinker.webp" alt="Thinker Centerpiece" className="h-20 w-auto drop-shadow-[0_4px_6px_rgba(0,0,0,0.8)] brightness-110 sepia-[0.4]" />
                         </div>
 
                         <h1 className="font-cinzel-decorative text-[2.5rem] mt-16 mb-8 text-[#f3e5ab] drop-shadow-[0_4px_6px_rgba(0,0,0,1)] tracking-wide relative z-10 leading-tight">Summary of Research</h1>

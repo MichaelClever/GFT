@@ -85,7 +85,7 @@ export function MathEducationBookInner() {
 
                     <div className="h-full w-full flex flex-col items-center justify-center text-[#e2e8f0] text-center px-4 relative z-10">
                         <div className="relative w-28 h-28 rounded-full border-[3px] border-[#a3b1c6] flex items-center justify-center mb-10 shadow-[0_0_20px_rgba(163,177,198,0.3)] bg-black/60 backdrop-blur-sm z-10">
-                            <img src="/thinker.png" alt="Thinker Centerpiece" className="h-20 w-auto drop-shadow-[0_4px_6px_rgba(0,0,0,0.8)] brightness-125 sepia-[0.1] hue-rotate-[180deg]" />
+                            <img src="/thinker.webp" alt="Thinker Centerpiece" className="h-20 w-auto drop-shadow-[0_4px_6px_rgba(0,0,0,0.8)] brightness-125 sepia-[0.1] hue-rotate-[180deg]" />
                         </div>
 
                         <h1 className="font-cinzel-decorative text-[2rem] md:text-[2.2rem] mt-10 mb-8 text-[#f8fafc] drop-shadow-[0_4px_6px_rgba(0,0,0,1)] tracking-wide relative z-10 leading-tight">Math Education in America</h1>
