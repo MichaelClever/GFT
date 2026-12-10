@@ -89,7 +89,7 @@ export function Bookshelf() {
                                     className={`absolute inset-0 rounded-l-sm rounded-r-xl transform-style-3d transition-all duration-500 ease-[cubic-bezier(0.25,0.8,0.25,1)] origin-bottom ${book.disabled ? '' : 'group-hover:-translate-y-6 group-hover:-rotate-y-12 group-hover:scale-105 z-20 group-hover:shadow-[-25px_25px_40px_rgba(0,0,0,0.9)]'} shadow-[-10px_10px_25px_rgba(0,0,0,0.9)] border-l-[1px] border-r-[3px] border-y-[2px] border-black/80 ${book.color}`}
                                 >
                                     {/* Photorealistic Leather Texture Overlay (luminosity preserves the vibrant base color) */}
-                                    <div className="absolute inset-0 bg-[url('/leather_spine.png')] bg-cover bg-center opacity-75 mix-blend-luminosity rounded-[inherit] pointer-events-none"></div>
+                                    <div className="absolute inset-0 bg-[url('/leather_spine.jpeg')] bg-cover bg-center opacity-75 mix-blend-luminosity rounded-[inherit] pointer-events-none"></div>
 
                                     {/* Softer Leather 3D Cylindrical Lighting */}
                                     <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-black/70 rounded-[inherit] shadow-[inset_2px_0_5px_rgba(255,255,255,0.1),inset_-12px_0_30px_rgba(0,0,0,0.8)] pointer-events-none"></div>
@@ -164,14 +164,14 @@ export function Bookshelf() {
                 <div className="relative z-0">
                     {/* Top edge of the shelf */}
                     <div 
-                        className="w-[105%] h-6 mx-auto bg-[url('/mahogany_wood_shelf.png')] bg-cover bg-bottom border-t-2 border-b border-black/60 shadow-[inset_0_2px_4px_rgba(255,255,255,0.1),0_5px_15px_rgba(0,0,0,0.8)] rounded-t-sm"
+                        className="w-[105%] h-6 mx-auto bg-[url('/mahogany_wood_shelf.jpeg')] bg-cover bg-bottom border-t-2 border-b border-black/60 shadow-[inset_0_2px_4px_rgba(255,255,255,0.1),0_5px_15px_rgba(0,0,0,0.8)] rounded-t-sm"
                         style={{ transform: 'translateX(-2.5%)' }}
                     >
                         <div className="w-full h-full bg-black/40"></div>
                     </div>
                     {/* Front facing edge (thickness of the wood) */}
                     <div 
-                        className="w-[105%] h-10 mx-auto bg-[url('/mahogany_wood_shelf.png')] bg-cover bg-center border-b-[4px] border-[#0a0502] shadow-[0_20px_30px_rgba(0,0,0,0.9)] rounded-b-sm"
+                        className="w-[105%] h-10 mx-auto bg-[url('/mahogany_wood_shelf.jpeg')] bg-cover bg-center border-b-[4px] border-[#0a0502] shadow-[0_20px_30px_rgba(0,0,0,0.9)] rounded-b-sm"
                         style={{ transform: 'translateX(-2.5%)' }}
                     >
                         {/* Decorative Shelf Details */}
@@ -185,10 +185,10 @@ export function Bookshelf() {
 
                 {/* Shelf brackets (Supports under the shelf) */}
                 <div className="w-full max-w-4xl mx-auto flex justify-between px-[10%] relative -top-1 z-0">
-                    <div className="w-8 h-24 bg-[url('/mahogany_wood_shelf.png')] bg-cover bg-top transform -skew-x-6 shadow-[10px_10px_20px_rgba(0,0,0,0.8)] rounded-bl-lg overflow-hidden">
+                    <div className="w-8 h-24 bg-[url('/mahogany_wood_shelf.jpeg')] bg-cover bg-top transform -skew-x-6 shadow-[10px_10px_20px_rgba(0,0,0,0.8)] rounded-bl-lg overflow-hidden">
                         <div className="w-full h-full bg-black/60"></div>
                     </div>
-                    <div className="w-8 h-24 bg-[url('/mahogany_wood_shelf.png')] bg-cover bg-top transform skew-x-6 shadow-[-10px_10px_20px_rgba(0,0,0,0.8)] rounded-br-lg overflow-hidden">
+                    <div className="w-8 h-24 bg-[url('/mahogany_wood_shelf.jpeg')] bg-cover bg-top transform skew-x-6 shadow-[-10px_10px_20px_rgba(0,0,0,0.8)] rounded-br-lg overflow-hidden">
                         <div className="w-full h-full bg-black/60"></div>
                     </div>
                 </div>
