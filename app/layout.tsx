@@ -40,6 +40,12 @@ const spectral = Spectral({
 export const metadata: Metadata = {
     title: "Games For Thinkers",
     description: "Make Learning Fun",
+    icons: {
+        icon: {
+            url: "/thinker.webp",
+            type: "image/webp",
+        },
+    },
 };
 
 const organizationStructuredData = {
