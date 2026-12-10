@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useId } from 'react';
 import { AddToCartButton } from './AddToCartButton';
 import { ProductSelection, ProductVariant } from '@/lib/shopify/productMap';
 
@@ -21,6 +21,8 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ title, imageSrc, description, howToPlayVideoUrl, detailsVideoUrl, titlePopupText, shopifyMerchandiseId, requiresSelections, selections, price, hideInfoButtons, variants, imageLoading = "eager" }: ProductCardProps) {
+    const controlId = useId();
+
     const getDisplayTitle = (t: string) => {
         if (t === "EQUATIONS: The Game of Creative Mathematics" || t === "EQUATIONS - The Game of Creative Mathematics") {
             return "EQUATIONS: The Game of Creative Mathematics by Layman E. Allen (University of Michigan)";
@@ -224,10 +226,11 @@ export function ProductCard({ title, imageSrc, description, howToPlayVideoUrl, d
                         <div className="flex flex-col space-y-3 mb-2">
                             {selections.map((sel, idx) => (
                                 <div key={sel.name} className="flex flex-col bg-[#2a1b12] border border-[#8c6a1d] rounded p-2">
-                                    <label className="text-[0.65rem] uppercase tracking-wider text-[#d4af37] font-bold mb-1">
+                                    <label htmlFor={`${controlId}-selection-${idx}`} className="text-[0.65rem] uppercase tracking-wider text-[#d4af37] font-bold mb-1">
                                         {sel.name}
                                     </label>
-                                    <select 
+                                    <select
+                                        id={`${controlId}-selection-${idx}`} 
                                         className="bg-[#1a0f0a] text-[#f1e5d1] border border-[#d4af37]/50 rounded p-1 text-sm focus:outline-none focus:border-[#d4af37]"
                                         value={selectedAttributes.find(a => a.key === sel.name)?.value || ""}
                                         onChange={(e) => {
@@ -252,10 +255,11 @@ export function ProductCard({ title, imageSrc, description, howToPlayVideoUrl, d
                     {/* Render Variants Dropdown (e.g. Classroom Set) */}
                     {variants && variants.length > 0 && (
                         <div className="flex flex-col bg-[#2a1b12] border border-[#8c6a1d] rounded p-2 mb-2">
-                            <label className="text-[0.65rem] uppercase tracking-wider text-[#d4af37] font-bold mb-1">
+                            <label htmlFor={`${controlId}-variant`} className="text-[0.65rem] uppercase tracking-wider text-[#d4af37] font-bold mb-1">
                                 Choose {title.includes(' - ') ? title.split(' - ')[0] : title.split(': ')[0]} Game
                             </label>
-                            <select 
+                            <select
+                                id={`${controlId}-variant`} 
                                 className="bg-[#1a0f0a] text-[#f1e5d1] border border-[#d4af37]/50 rounded p-1 text-sm focus:outline-none focus:border-[#d4af37]"
                                 value={selectedVariant?.id || ""}
                                 onChange={(e) => {
@@ -272,10 +276,11 @@ export function ProductCard({ title, imageSrc, description, howToPlayVideoUrl, d
 
                     <div className="flex items-stretch gap-3 w-full pt-2">
                         <div className="flex flex-col justify-center bg-[#2a1b12] border-2 border-[#8c6a1d] rounded overflow-hidden shadow-inner focus-within:border-[#d4af37] transition-colors">
-                            <label className="text-[0.6rem] md:text-[0.65rem] uppercase tracking-wider text-[#d4af37] px-2 pt-1 font-bold text-center">
+                            <label htmlFor={`${controlId}-quantity`} className="text-[0.6rem] md:text-[0.65rem] uppercase tracking-wider text-[#d4af37] px-2 pt-1 font-bold text-center">
                                 How Many
                             </label>
-                            <input 
+                            <input
+                                id={`${controlId}-quantity`}
                                 type="number" 
                                 min="1" 
                                 value={quantity} 
