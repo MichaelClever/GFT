@@ -3,6 +3,9 @@ import { Cinzel_Decorative, Great_Vibes, Cinzel, Lora, EB_Garamond, Spectral } f
 import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { CartProvider } from "@/features/cart/cart-context";
+import { ConsentProvider } from "@/components/analytics/ConsentProvider";
+import { ConsentBanner } from "@/components/analytics/ConsentBanner";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 
 const cinzelDecorative = Cinzel_Decorative({
     variable: "--font-cinzel-decorative",
@@ -100,10 +103,16 @@ export default function RootLayout({
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteStructuredData).replace(/</g, "\\u003c") }}
                 />
-                <CartProvider>
-                    {children}
-                    <Footer />
-                </CartProvider>
+                <ConsentProvider>
+                    <div id="gft-app-shell" className="min-h-screen flex flex-col">
+                        <CartProvider>
+                            {children}
+                            <Footer />
+                        </CartProvider>
+                    </div>
+                    <GoogleAnalytics />
+                    <ConsentBanner />
+                </ConsentProvider>
             </body>
         </html>
     );
