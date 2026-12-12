@@ -374,9 +374,9 @@ export function ResearchArticleView({
                 tabIndex={activeTab === "book" ? 0 : undefined}
                 className="w-full focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#fdf5d3]"
             >
-                <div className="relative w-full min-h-[650px] flex flex-col items-center">
+                <div className="relative w-full min-h-[460px] md:min-h-[650px] flex flex-col items-center">
                     {/* Interactive 3D Book Container with Podium */}
-                    <div className="relative w-full max-w-[1000px] flex justify-center items-center py-6 sm:py-10 px-4">
+                    <div className="relative w-full max-w-[1000px] flex justify-center items-center py-4 sm:py-10 px-0 sm:px-4">
                         {activeTab === "book" ? renderBook() : null}
                         <div className="absolute bottom-4 w-3/4 max-w-[800px] h-6 bg-black/40 blur-xl rounded-[100%] z-0 pointer-events-none" />
                     </div>
