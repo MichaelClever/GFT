@@ -88,7 +88,7 @@ export function NakedMathBookInner() {
                             <img src="/thinker.webp" alt="Thinker Centerpiece" className="h-20 w-auto drop-shadow-[0_4px_6px_rgba(0,0,0,0.8)] brightness-110 sepia-[0.4]" />
                         </div>
 
-                        <h1 className="font-cinzel-decorative text-[2.5rem] mt-12 mb-8 text-[#f3e5ab] drop-shadow-[0_4px_6px_rgba(0,0,0,1)] tracking-wide relative z-10 leading-tight">Naked Math</h1>
+                        <p className="font-cinzel-decorative text-[2.5rem] mt-12 mb-8 text-[#f3e5ab] drop-shadow-[0_4px_6px_rgba(0,0,0,1)] tracking-wide relative z-10 leading-tight">Naked Math</p>
                         
                         <div className="h-1 w-24 bg-[#d4af37] mb-8 shadow-[0_0_10px_rgba(212,175,55,0.8)] opacity-90 relative z-10"></div>
                         

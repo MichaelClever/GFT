@@ -88,12 +88,12 @@ export function GamesGodsGradesBookInner() {
                             <img src="/thinker.webp" alt="Thinker Centerpiece" className="h-20 w-auto drop-shadow-[0_4px_6px_rgba(0,0,0,0.8)] brightness-125 sepia-[0.3]" />
                         </div>
 
-                        <h1 className="font-cinzel-decorative text-[2.5rem] mt-10 mb-8 text-[#fce8e9] drop-shadow-[0_4px_6px_rgba(0,0,0,1)] tracking-wide relative z-10 leading-tight">Games, Gods and Grades</h1>
+                        <p className="font-cinzel-decorative text-[2.5rem] mt-10 mb-8 text-[#fce8e9] drop-shadow-[0_4px_6px_rgba(0,0,0,1)] tracking-wide relative z-10 leading-tight">Games, Gods and Grades</p>
                         
                         <div className="h-1 w-24 bg-[#e0a2a5] mb-8 shadow-[0_0_10px_rgba(224,162,165,0.8)] opacity-90 relative z-10"></div>
                         
-                        <h2 className="font-lora text-xl mb-4 italic text-[#f4d1d2] drop-shadow-md relative z-10">Fred Goodman</h2>
-                        <h3 className="font-cinzel font-bold text-lg md:text-xl mt-2 text-[#fce8e9] drop-shadow-[0_2px_4px_rgba(0,0,0,1)] tracking-widest relative z-10">By Buzz Allen</h3>
+                        <p className="font-cinzel font-bold text-lg md:text-xl mb-3 text-[#fce8e9] drop-shadow-[0_2px_4px_rgba(0,0,0,1)] tracking-widest relative z-10">By Fred Goodman</p>
+                        <p className="font-lora text-sm md:text-base italic text-[#f4d1d2] drop-shadow-md relative z-10">Professor of Education, Emeritus<br />University of Michigan</p>
                     </div>
                 </Page>
 

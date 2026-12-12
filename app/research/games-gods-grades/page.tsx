@@ -2,22 +2,22 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { GamesGodsGradesBookWrapper } from "@/components/features/GamesGodsGradesBookWrapper";
 export const metadata: Metadata = {
-    title: "Games, Gods and Grades by Buzz Allen | Games For Thinkers",
-    description: "Read Buzz Allen’s essay Games, Gods and Grades, exploring instructional gaming, education and the role of games in learning and academic achievement.",
+    title: "Games, Gods and Grades by Fred Goodman | Games For Thinkers",
+    description: "Read Fred Goodman’s essay Games, Gods and Grades, exploring instructional gaming, education and the role of games in learning and academic achievement.",
     alternates: {
         canonical: "https://gamesforthinkers.org/research/games-gods-grades",
     },
     openGraph: {
-        title: "Games, Gods and Grades by Buzz Allen | Games For Thinkers",
-        description: "Read Buzz Allen’s essay Games, Gods and Grades, exploring instructional gaming, education and the role of games in learning and academic achievement.",
+        title: "Games, Gods and Grades by Fred Goodman | Games For Thinkers",
+        description: "Read Fred Goodman’s essay Games, Gods and Grades, exploring instructional gaming, education and the role of games in learning and academic achievement.",
         url: "https://gamesforthinkers.org/research/games-gods-grades",
         siteName: "Games For Thinkers",
         type: "article",
     },
     twitter: {
         card: "summary",
-        title: "Games, Gods and Grades by Buzz Allen | Games For Thinkers",
-        description: "Read Buzz Allen’s essay Games, Gods and Grades, exploring instructional gaming, education and the role of games in learning and academic achievement.",
+        title: "Games, Gods and Grades by Fred Goodman | Games For Thinkers",
+        description: "Read Fred Goodman’s essay Games, Gods and Grades, exploring instructional gaming, education and the role of games in learning and academic achievement.",
     },
 };
 
@@ -26,12 +26,12 @@ const articleStructuredData = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: "Games, Gods and Grades",
-    description: "Buzz Allen’s essay Games, Gods and Grades, exploring instructional gaming, education and the role of games in learning and academic achievement.",
+    description: "Fred Goodman’s essay Games, Gods and Grades, exploring instructional gaming, education and the role of games in learning and academic achievement.",
     mainEntityOfPage: "https://gamesforthinkers.org/research/games-gods-grades",
     url: "https://gamesforthinkers.org/research/games-gods-grades",
     author: {
         "@type": "Person",
-        name: "Buzz Allen",
+        name: "Fred Goodman",
     },
     publisher: {
         "@type": "Organization",

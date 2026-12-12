@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import React from "react";
+import { RESEARCH_ARTICLE_LIST } from "@/content/research-articles";
 
 // The book data
 const books = [
@@ -66,8 +67,8 @@ export function Bookshelf() {
                     The Research Library
                 </h1>
                 <div className="w-32 h-1 bg-[#d4af37] mx-auto shadow-[0_0_15px_rgba(212,175,55,0.6)] rounded-full mb-6"></div>
-                <p className="font-lora text-xl text-[#d4af37] italic opacity-90 max-w-2xl mx-auto drop-shadow-md">
-                    Explore decades of data on the profound impact of the WFF 'N PROOF Instructional Gaming Program.
+                <p className="font-lora text-lg sm:text-xl text-[#d4af37] italic opacity-95 max-w-3xl mx-auto drop-shadow-md leading-relaxed">
+                    Explore decades of classroom research and essays on the WFF &apos;N PROOF Instructional Gaming Program, mathematics education, critical thinking, and game-based learning. Select any volume from the shelf or browse the complete reading directory below.
                 </p>
             </div>
 
@@ -113,9 +114,9 @@ export function Bookshelf() {
                                             )}
                                             
                                             <div className="flex flex-col items-center justify-center flex-1 space-y-0.5 md:space-y-1 px-2 text-center">
-                                                <h3 className={`font-cinzel-decorative font-bold text-xs sm:text-sm md:text-base uppercase tracking-widest ${book.textColor} drop-shadow-md leading-tight`}>
+                                                <span className={`font-cinzel-decorative font-bold text-xs sm:text-sm md:text-base uppercase tracking-widest ${book.textColor} drop-shadow-md leading-tight`}>
                                                     {book.title}
-                                                </h3>
+                                                </span>
                                             </div>
 
                                             {/* Bottom of Spine (Left side when rotated) */}
@@ -194,6 +195,64 @@ export function Bookshelf() {
                 </div>
 
             </div>
+
+            {/* Accessible, Crawlable Directory of All Five Research Volumes */}
+            <section
+                aria-labelledby="research-directory-heading"
+                className="w-full max-w-4xl mx-auto mt-14 space-y-6"
+            >
+                <div className="text-center">
+                    <h2
+                        id="research-directory-heading"
+                        className="font-cinzel-decorative text-2xl sm:text-3xl font-bold text-[#f3e5ab] tracking-wide drop-shadow-md"
+                    >
+                        Research Articles &amp; Essays
+                    </h2>
+                    <p className="font-lora text-sm sm:text-base text-[#f1e5d1]/85 mt-2 max-w-2xl mx-auto">
+                        Each volume is available in both a standard reading view and an interactive flipbook edition.
+                    </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    {RESEARCH_ARTICLE_LIST.map((article) => (
+                        <article
+                            key={article.slug}
+                            className="bg-[#1a0f0a]/90 border-2 border-[#8c6a1d] hover:border-[#d4af37] rounded-xl p-6 shadow-[0_8px_25px_rgba(0,0,0,0.75)] flex flex-col justify-between transition-colors"
+                        >
+                            <div>
+                                <p className="font-cinzel text-xs uppercase tracking-[0.18em] text-[#d4af37] mb-1.5">
+                                    Volume {article.volumeNumber}
+                                </p>
+                                <h3 className="font-cinzel-decorative text-lg sm:text-xl font-bold text-[#f3e5ab] leading-snug mb-1.5">
+                                    <Link
+                                        href={article.href}
+                                        className="hover:text-white underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fdf5d3]"
+                                    >
+                                        {article.title}
+                                    </Link>
+                                </h3>
+                                {article.byline && (
+                                    <p className="font-lora italic text-xs sm:text-sm text-[#d4af37]/90 mb-3">
+                                        {article.byline}
+                                    </p>
+                                )}
+                                <p className="font-lora text-sm sm:text-[0.95rem] leading-relaxed text-[#f1e5d1]/90">
+                                    {article.hubSummary}
+                                </p>
+                            </div>
+
+                            <div className="mt-5 pt-4 border-t border-[#8c6a1d]/30">
+                                <Link
+                                    href={article.href}
+                                    className="inline-flex items-center font-cinzel font-bold text-sm text-[#f3e5ab] hover:text-white tracking-wide underline underline-offset-4 decoration-[#d4af37] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fdf5d3]"
+                                >
+                                    Read Volume {article.volumeNumber} &rarr;
+                                </Link>
+                            </div>
+                        </article>
+                    ))}
+                </div>
+            </section>
         </div>
     );
 }
