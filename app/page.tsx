@@ -6,25 +6,16 @@ import { CardDeck } from "@/components/marketing/CardDeck";
 import { GFTSearchWidget } from "@/components/marketing/GFTSearchWidget";
 import { VideoGrid } from "@/components/marketing/VideoGrid";
 import { SpecialsButton } from "@/components/marketing/SpecialsButton";
-export const metadata: Metadata = {
-    title: "Educational Board Games for Critical Thinking | Games For Thinkers",
-    description: "Educational board games for math, logic, language, science and social studies, designed for students, teachers, homeschool families and thoughtful play.",
-    alternates: {
-        canonical: "https://gamesforthinkers.org/",
-    },
-    openGraph: {
-        title: "Educational Board Games for Critical Thinking | Games For Thinkers",
-        description: "Educational board games for math, logic, language, science and social studies, designed for students, teachers, homeschool families and thoughtful play.",
-        url: "https://gamesforthinkers.org/",
-        siteName: "Games For Thinkers",
-        type: "website",
-    },
-    twitter: {
-        card: "summary",
-        title: "Educational Board Games for Critical Thinking | Games For Thinkers",
-        description: "Educational board games for math, logic, language, science and social studies, designed for students, teachers, homeschool families and thoughtful play.",
-    },
-};
+import { buildPageMetadata } from "@/lib/seo/metadata";
+
+export const metadata: Metadata = buildPageMetadata({
+    title: "Academic Games & Educational Board Games | Games For Thinkers",
+    description:
+        "Discover academic and educational board games for math, logic, language, science, and media literacy—including EQUATIONS and WFF ’N PROOF for schools & families.",
+    canonicalUrl: "https://gamesforthinkers.org/",
+    imageKey: "default",
+    type: "website",
+});
 
 
 export default function Home() {

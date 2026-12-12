@@ -1,24 +1,15 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
-export const metadata: Metadata = {
-    title: "Free Online Educational Games | Games For Thinkers",
-    description: "Play educational reasoning games online, including The Propaganda Game and Math Science Quest, with activities in critical thinking and scientific method.",
-    alternates: {
-        canonical: "https://gamesforthinkers.org/play-online",
-    },
-    openGraph: {
-        title: "Free Online Educational Games | Games For Thinkers",
-        description: "Play educational reasoning games online, including The Propaganda Game and Math Science Quest, with activities in critical thinking and scientific method.",
-        url: "https://gamesforthinkers.org/play-online",
-        siteName: "Games For Thinkers",
-        type: "website",
-    },
-    twitter: {
-        card: "summary",
-        title: "Free Online Educational Games | Games For Thinkers",
-        description: "Play educational reasoning games online, including The Propaganda Game and Math Science Quest, with activities in critical thinking and scientific method.",
-    },
-};
+import { buildPageMetadata } from "@/lib/seo/metadata";
+
+export const metadata: Metadata = buildPageMetadata({
+    title: "Play The Propaganda Game Online & Math Science Quest",
+    description:
+        "Play The Propaganda Game free online to spot persuasion techniques and faulty reasoning, or try Math Science Quest for math puzzles and scientific reasoning.",
+    canonicalUrl: "https://gamesforthinkers.org/play-online",
+    imageKey: "playOnline",
+    type: "website",
+});
 
 
 export default function PlayOnlinePage() {

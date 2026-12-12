@@ -1,25 +1,16 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Bookshelf } from "@/components/research/Bookshelf";
-export const metadata: Metadata = {
-    title: "Educational Game Research Library | Games For Thinkers",
-    description: "Read research and essays on instructional gaming, math education, critical thinking and learning through games from the Games For Thinkers research library.",
-    alternates: {
-        canonical: "https://gamesforthinkers.org/research",
-    },
-    openGraph: {
-        title: "Educational Game Research Library | Games For Thinkers",
-        description: "Read research and essays on instructional gaming, math education, critical thinking and learning through games from the Games For Thinkers research library.",
-        url: "https://gamesforthinkers.org/research",
-        siteName: "Games For Thinkers",
-        type: "website",
-    },
-    twitter: {
-        card: "summary",
-        title: "Educational Game Research Library | Games For Thinkers",
-        description: "Read research and essays on instructional gaming, math education, critical thinking and learning through games from the Games For Thinkers research library.",
-    },
-};
+import { buildPageMetadata } from "@/lib/seo/metadata";
+
+export const metadata: Metadata = buildPageMetadata({
+    title: "Academic Games Research Library | Games For Thinkers",
+    description:
+        "Explore five essays and historical classroom studies on WFF ’N PROOF and EQUATIONS academic games, including writings by Buzz Allen and Fred Goodman.",
+    canonicalUrl: "https://gamesforthinkers.org/research",
+    imageKey: "research",
+    type: "website",
+});
 
 
 export default function ResearchPage() {

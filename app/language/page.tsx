@@ -4,25 +4,16 @@ import { ProductCard } from "@/components/shop/ProductCard";
 import { ProductDescriptionsAccordion } from "@/components/shop/ProductDescriptionsAccordion";
 import { RelatedResourcesStrip } from "@/components/marketing/RelatedResourcesStrip";
 import { getProductByHandle } from "@/lib/shopify/productMap";
-export const metadata: Metadata = {
-    title: "Language Arts, Grammar & Word Games | Games For Thinkers",
-    description: "Explore educational language games for grammar, vocabulary, spelling and word structure, including LinguiSHTIK and ON-WORDS for students and families.",
-    alternates: {
-        canonical: "https://gamesforthinkers.org/language",
-    },
-    openGraph: {
-        title: "Language Arts, Grammar & Word Games | Games For Thinkers",
-        description: "Explore educational language games for grammar, vocabulary, spelling and word structure, including LinguiSHTIK and ON-WORDS for students and families.",
-        url: "https://gamesforthinkers.org/language",
-        siteName: "Games For Thinkers",
-        type: "website",
-    },
-    twitter: {
-        card: "summary",
-        title: "Language Arts, Grammar & Word Games | Games For Thinkers",
-        description: "Explore educational language games for grammar, vocabulary, spelling and word structure, including LinguiSHTIK and ON-WORDS for students and families.",
-    },
-};
+import { buildPageMetadata } from "@/lib/seo/metadata";
+
+export const metadata: Metadata = buildPageMetadata({
+    title: "LinguiSHTIK & ON-WORDS Language Games | Games For Thinkers",
+    description:
+        "Explore LinguiSHTIK and ON-WORDS academic language board games for spelling, vocabulary, grammar, and word structures—scalable games for students and families.",
+    canonicalUrl: "https://gamesforthinkers.org/language",
+    imageKey: "language",
+    type: "website",
+});
 
 
 export default function LanguagePage() {

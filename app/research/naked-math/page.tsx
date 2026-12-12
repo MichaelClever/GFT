@@ -1,25 +1,17 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { NakedMathBookWrapper } from "@/components/features/NakedMathBookWrapper";
-export const metadata: Metadata = {
+import { buildPageMetadata } from "@/lib/seo/metadata";
+
+export const metadata: Metadata = buildPageMetadata({
     title: "Naked Math by Buzz Allen | Games For Thinkers",
-    description: "Read Buzz Allen’s Naked Math, an essay on mathematics learning, education and the ideas behind Games For Thinkers’ approach to instructional gaming.",
-    alternates: {
-        canonical: "https://gamesforthinkers.org/research/naked-math",
-    },
-    openGraph: {
-        title: "Naked Math by Buzz Allen | Games For Thinkers",
-        description: "Read Buzz Allen’s Naked Math, an essay on mathematics learning, education and the ideas behind Games For Thinkers’ approach to instructional gaming.",
-        url: "https://gamesforthinkers.org/research/naked-math",
-        siteName: "Games For Thinkers",
-        type: "article",
-    },
-    twitter: {
-        card: "summary",
-        title: "Naked Math by Buzz Allen | Games For Thinkers",
-        description: "Read Buzz Allen’s Naked Math, an essay on mathematics learning, education and the ideas behind Games For Thinkers’ approach to instructional gaming.",
-    },
-};
+    description:
+        "Read Buzz Allen’s essay Naked Math on why resource allocation math games like EQUATIONS foster holistic mathematical understanding beyond isolated drills.",
+    canonicalUrl: "https://gamesforthinkers.org/research/naked-math",
+    imageKey: "research",
+    type: "article",
+    authors: ["Buzz Allen"],
+});
 
 
 const articleStructuredData = {

@@ -3,6 +3,7 @@ import { Cinzel_Decorative, Great_Vibes, Cinzel, Lora, EB_Garamond, Spectral } f
 import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { CartProvider } from "@/features/cart/cart-context";
+import { OG_IMAGES, SITE_NAME, SITE_URL } from "@/lib/seo/metadata";
 
 const cinzelDecorative = Cinzel_Decorative({
     variable: "--font-cinzel-decorative",
@@ -38,13 +39,24 @@ const spectral = Spectral({
 });
 
 export const metadata: Metadata = {
-    title: "Games For Thinkers",
+    metadataBase: new URL(SITE_URL),
+    title: SITE_NAME,
     description: "Make Learning Fun",
     icons: {
         icon: {
             url: "/thinker.webp",
             type: "image/webp",
         },
+    },
+    openGraph: {
+        siteName: SITE_NAME,
+        locale: "en_US",
+        type: "website",
+        images: [OG_IMAGES.default],
+    },
+    twitter: {
+        card: "summary_large_image",
+        images: [OG_IMAGES.default.url],
     },
 };
 

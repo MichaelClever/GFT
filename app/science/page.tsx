@@ -4,25 +4,16 @@ import { ProductCard } from "@/components/shop/ProductCard";
 import { ProductDescriptionsAccordion } from "@/components/shop/ProductDescriptionsAccordion";
 import { RelatedResourcesStrip } from "@/components/marketing/RelatedResourcesStrip";
 import { getProductByHandle } from "@/lib/shopify/productMap";
-export const metadata: Metadata = {
-    title: "Scientific Reasoning & Science Games | Games For Thinkers",
-    description: "Explore QUERIES ’N THEORIES, an educational science and language game built around scientific reasoning, hypothesis testing, patterns and careful questioning.",
-    alternates: {
-        canonical: "https://gamesforthinkers.org/science",
-    },
-    openGraph: {
-        title: "Scientific Reasoning & Science Games | Games For Thinkers",
-        description: "Explore QUERIES ’N THEORIES, an educational science and language game built around scientific reasoning, hypothesis testing, patterns and careful questioning.",
-        url: "https://gamesforthinkers.org/science",
-        siteName: "Games For Thinkers",
-        type: "website",
-    },
-    twitter: {
-        card: "summary",
-        title: "Scientific Reasoning & Science Games | Games For Thinkers",
-        description: "Explore QUERIES ’N THEORIES, an educational science and language game built around scientific reasoning, hypothesis testing, patterns and careful questioning.",
-    },
-};
+import { buildPageMetadata } from "@/lib/seo/metadata";
+
+export const metadata: Metadata = buildPageMetadata({
+    title: "QUERIES ’N THEORIES Science Game | Games For Thinkers",
+    description:
+        "Explore QUERIES ’N THEORIES: The Game of Science and Language—a 13-level scientific reasoning board game on hypothesis testing, patterns, and critical queries.",
+    canonicalUrl: "https://gamesforthinkers.org/science",
+    imageKey: "science",
+    type: "website",
+});
 
 
 export default function SciencePage() {

@@ -4,25 +4,16 @@ import { ProductCard } from "@/components/shop/ProductCard";
 import { ProductDescriptionsAccordion } from "@/components/shop/ProductDescriptionsAccordion";
 import { RelatedResourcesStrip } from "@/components/marketing/RelatedResourcesStrip";
 import { getProductByHandle } from "@/lib/shopify/productMap";
-export const metadata: Metadata = {
-    title: "Logic & Critical Thinking Games | Games For Thinkers",
-    description: "Explore logic, reasoning, strategy and puzzle games including WFF ’N PROOF, TAC-TICKLE, QWIK-SANE and CONFIGURATIONS for students and adults.",
-    alternates: {
-        canonical: "https://gamesforthinkers.org/logic",
-    },
-    openGraph: {
-        title: "Logic & Critical Thinking Games | Games For Thinkers",
-        description: "Explore logic, reasoning, strategy and puzzle games including WFF ’N PROOF, TAC-TICKLE, QWIK-SANE and CONFIGURATIONS for students and adults.",
-        url: "https://gamesforthinkers.org/logic",
-        siteName: "Games For Thinkers",
-        type: "website",
-    },
-    twitter: {
-        card: "summary",
-        title: "Logic & Critical Thinking Games | Games For Thinkers",
-        description: "Explore logic, reasoning, strategy and puzzle games including WFF ’N PROOF, TAC-TICKLE, QWIK-SANE and CONFIGURATIONS for students and adults.",
-    },
-};
+import { buildPageMetadata } from "@/lib/seo/metadata";
+
+export const metadata: Metadata = buildPageMetadata({
+    title: "WFF ’N PROOF, Logic & Strategy Games | Games For Thinkers",
+    description:
+        "Explore WFF ’N PROOF (1961), WFF, TAC-TICKLE, QWIK-SANE, and CONFIGURATIONS—logic games, pure strategy kits, and solitaire puzzles for students and adults.",
+    canonicalUrl: "https://gamesforthinkers.org/logic",
+    imageKey: "logic",
+    type: "website",
+});
 
 
 export default function LogicPage() {

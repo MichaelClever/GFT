@@ -1,25 +1,17 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { GamesGodsGradesBookWrapper } from "@/components/features/GamesGodsGradesBookWrapper";
-export const metadata: Metadata = {
+import { buildPageMetadata } from "@/lib/seo/metadata";
+
+export const metadata: Metadata = buildPageMetadata({
     title: "Games, Gods and Grades by Fred Goodman | Games For Thinkers",
-    description: "Read Fred Goodman’s essay Games, Gods and Grades, exploring instructional gaming, education and the role of games in learning and academic achievement.",
-    alternates: {
-        canonical: "https://gamesforthinkers.org/research/games-gods-grades",
-    },
-    openGraph: {
-        title: "Games, Gods and Grades by Fred Goodman | Games For Thinkers",
-        description: "Read Fred Goodman’s essay Games, Gods and Grades, exploring instructional gaming, education and the role of games in learning and academic achievement.",
-        url: "https://gamesforthinkers.org/research/games-gods-grades",
-        siteName: "Games For Thinkers",
-        type: "article",
-    },
-    twitter: {
-        card: "summary",
-        title: "Games, Gods and Grades by Fred Goodman | Games For Thinkers",
-        description: "Read Fred Goodman’s essay Games, Gods and Grades, exploring instructional gaming, education and the role of games in learning and academic achievement.",
-    },
-};
+    description:
+        "Read Fred Goodman’s essay Games, Gods and Grades contrasting puzzle-based schooling with game-based learning in EQUATIONS and QUERIES ’N THEORIES.",
+    canonicalUrl: "https://gamesforthinkers.org/research/games-gods-grades",
+    imageKey: "research",
+    type: "article",
+    authors: ["Fred Goodman"],
+});
 
 
 const articleStructuredData = {

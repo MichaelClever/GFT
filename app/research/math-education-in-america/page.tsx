@@ -1,25 +1,17 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { MathEducationBookWrapper } from "@/components/features/MathEducationBookWrapper";
-export const metadata: Metadata = {
+import { buildPageMetadata } from "@/lib/seo/metadata";
+
+export const metadata: Metadata = buildPageMetadata({
     title: "Math Education in America by Buzz Allen | Games For Thinkers",
-    description: "Read Buzz Allen’s essay on math education in America and why technology alone cannot solve deeper problems in mathematics teaching and learning.",
-    alternates: {
-        canonical: "https://gamesforthinkers.org/research/math-education-in-america",
-    },
-    openGraph: {
-        title: "Math Education in America by Buzz Allen | Games For Thinkers",
-        description: "Read Buzz Allen’s essay on math education in America and why technology alone cannot solve deeper problems in mathematics teaching and learning.",
-        url: "https://gamesforthinkers.org/research/math-education-in-america",
-        siteName: "Games For Thinkers",
-        type: "article",
-    },
-    twitter: {
-        card: "summary",
-        title: "Math Education in America by Buzz Allen | Games For Thinkers",
-        description: "Read Buzz Allen’s essay on math education in America and why technology alone cannot solve deeper problems in mathematics teaching and learning.",
-    },
-};
+    description:
+        "Read Buzz Allen’s essay on math education in America, why technology alone falls short, and how peer-learning math games support teacher development.",
+    canonicalUrl: "https://gamesforthinkers.org/research/math-education-in-america",
+    imageKey: "research",
+    type: "article",
+    authors: ["Buzz Allen"],
+});
 
 
 const articleStructuredData = {

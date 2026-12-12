@@ -1,24 +1,14 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-    title: "Educational Board Games & Learning Games Shop | Games For Thinkers",
-    description: "Shop educational board games for math, logic, language, science and social studies, plus classroom sets, bundles and Windows learning software.",
-    alternates: {
-        canonical: "https://gamesforthinkers.org/shop",
-    },
-    openGraph: {
-        title: "Educational Board Games & Learning Games Shop | Games For Thinkers",
-        description: "Shop educational board games for math, logic, language, science and social studies, plus classroom sets, bundles and Windows learning software.",
-        url: "https://gamesforthinkers.org/shop",
-        siteName: "Games For Thinkers",
-        type: "website",
-    },
-    twitter: {
-        card: "summary",
-        title: "Educational Board Games & Learning Games Shop | Games For Thinkers",
-        description: "Shop educational board games for math, logic, language, science and social studies, plus classroom sets, bundles and Windows learning software.",
-    },
-};
+export const metadata: Metadata = buildPageMetadata({
+    title: "Shop Academic & Educational Board Games | Games For Thinkers",
+    description:
+        "Shop educational board games, pocket puzzle kits, 36-student Classroom Sets, multi-game bundles, and Windows EQUATIONS software for schools and families.",
+    canonicalUrl: "https://gamesforthinkers.org/shop",
+    imageKey: "shop",
+    type: "website",
+});
 
 export default function ShopLayout({
     children,

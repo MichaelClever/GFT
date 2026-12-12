@@ -1,25 +1,17 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { OnlineGamesBookWrapper } from "@/components/features/OnlineGamesBookWrapper";
-export const metadata: Metadata = {
+import { buildPageMetadata } from "@/lib/seo/metadata";
+
+export const metadata: Metadata = buildPageMetadata({
     title: "Online Games: What Do They Teach? | Games For Thinkers",
-    description: "Read Buzz Allen’s essay examining what online games teach and how game design can shape learning, habits, skills and educational experience.",
-    alternates: {
-        canonical: "https://gamesforthinkers.org/research/online-games",
-    },
-    openGraph: {
-        title: "Online Games: What Do They Teach? | Games For Thinkers",
-        description: "Read Buzz Allen’s essay examining what online games teach and how game design can shape learning, habits, skills and educational experience.",
-        url: "https://gamesforthinkers.org/research/online-games",
-        siteName: "Games For Thinkers",
-        type: "article",
-    },
-    twitter: {
-        card: "summary",
-        title: "Online Games: What Do They Teach? | Games For Thinkers",
-        description: "Read Buzz Allen’s essay examining what online games teach and how game design can shape learning, habits, skills and educational experience.",
-    },
-};
+    description:
+        "Read Buzz Allen’s essay examining what online games teach, contrasting electronic workbooks with high-yield resource allocation games for math and science.",
+    canonicalUrl: "https://gamesforthinkers.org/research/online-games",
+    imageKey: "research",
+    type: "article",
+    authors: ["Buzz Allen"],
+});
 
 
 const articleStructuredData = {

@@ -2,25 +2,16 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { RelatedResourcesStrip } from "@/components/marketing/RelatedResourcesStrip";
 import Link from 'next/link';
-export const metadata: Metadata = {
-    title: "Educational Games for Teachers & Schools | Games For Thinkers",
-    description: "Resources for teachers, public schools and classrooms using educational games for math, reasoning and critical thinking, with free program videos and demonstrations.",
-    alternates: {
-        canonical: "https://gamesforthinkers.org/teachers",
-    },
-    openGraph: {
-        title: "Educational Games for Teachers & Schools | Games For Thinkers",
-        description: "Resources for teachers, public schools and classrooms using educational games for math, reasoning and critical thinking, with free program videos and demonstrations.",
-        url: "https://gamesforthinkers.org/teachers",
-        siteName: "Games For Thinkers",
-        type: "website",
-    },
-    twitter: {
-        card: "summary",
-        title: "Educational Games for Teachers & Schools | Games For Thinkers",
-        description: "Resources for teachers, public schools and classrooms using educational games for math, reasoning and critical thinking, with free program videos and demonstrations.",
-    },
-};
+import { buildPageMetadata } from "@/lib/seo/metadata";
+
+export const metadata: Metadata = buildPageMetadata({
+    title: "Academic Games for Teachers & Classrooms | Games For Thinkers",
+    description:
+        "Explore classroom academic games with 36-student Classroom Sets, free live teacher demonstrations, instructional gaming videos, and classroom research.",
+    canonicalUrl: "https://gamesforthinkers.org/teachers",
+    imageKey: "teachers",
+    type: "website",
+});
 
 
 export default function TeachersPage() {

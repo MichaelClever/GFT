@@ -4,25 +4,16 @@ import { ProductCard } from "@/components/shop/ProductCard";
 import { ProductDescriptionsAccordion } from "@/components/shop/ProductDescriptionsAccordion";
 import { RelatedResourcesStrip } from "@/components/marketing/RelatedResourcesStrip";
 import { getProductByHandle } from "@/lib/shopify/productMap";
-export const metadata: Metadata = {
+import { buildPageMetadata } from "@/lib/seo/metadata";
+
+export const metadata: Metadata = buildPageMetadata({
     title: "Educational Game Bundles & Specials | Games For Thinkers",
-    description: "Save on educational game bundles and collections, including 3-game and 7-game specials and the complete Games For Thinkers library.",
-    alternates: {
-        canonical: "https://gamesforthinkers.org/specials",
-    },
-    openGraph: {
-        title: "Educational Game Bundles & Specials | Games For Thinkers",
-        description: "Save on educational game bundles and collections, including 3-game and 7-game specials and the complete Games For Thinkers library.",
-        url: "https://gamesforthinkers.org/specials",
-        siteName: "Games For Thinkers",
-        type: "website",
-    },
-    twitter: {
-        card: "summary",
-        title: "Educational Game Bundles & Specials | Games For Thinkers",
-        description: "Save on educational game bundles and collections, including 3-game and 7-game specials and the complete Games For Thinkers library.",
-    },
-};
+    description:
+        "Save on discounted academic board game bundles: the You Pick 3-Game Special, the 7-Game Special, and the Complete 13-Game Thinkers Library for schools & homes.",
+    canonicalUrl: "https://gamesforthinkers.org/specials",
+    imageKey: "specials",
+    type: "website",
+});
 
 
 export default function SpecialsPage() {

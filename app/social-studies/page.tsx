@@ -4,25 +4,16 @@ import { ProductCard } from "@/components/shop/ProductCard";
 import { ProductDescriptionsAccordion } from "@/components/shop/ProductDescriptionsAccordion";
 import { RelatedResourcesStrip } from "@/components/marketing/RelatedResourcesStrip";
 import { getProductByHandle } from "@/lib/shopify/productMap";
-export const metadata: Metadata = {
-    title: "Media Literacy & Propaganda Games | Games For Thinkers",
-    description: "Explore The Propaganda Game, a social studies learning game about persuasion techniques, faulty reasoning, advertising, media literacy and critical thinking.",
-    alternates: {
-        canonical: "https://gamesforthinkers.org/social-studies",
-    },
-    openGraph: {
-        title: "Media Literacy & Propaganda Games | Games For Thinkers",
-        description: "Explore The Propaganda Game, a social studies learning game about persuasion techniques, faulty reasoning, advertising, media literacy and critical thinking.",
-        url: "https://gamesforthinkers.org/social-studies",
-        siteName: "Games For Thinkers",
-        type: "website",
-    },
-    twitter: {
-        card: "summary",
-        title: "Media Literacy & Propaganda Games | Games For Thinkers",
-        description: "Explore The Propaganda Game, a social studies learning game about persuasion techniques, faulty reasoning, advertising, media literacy and critical thinking.",
-    },
-};
+import { buildPageMetadata } from "@/lib/seo/metadata";
+
+export const metadata: Metadata = buildPageMetadata({
+    title: "The Propaganda Game & Media Literacy | Games For Thinkers",
+    description:
+        "Explore The Propaganda Game, a social studies board game teaching players to spot persuasion techniques, faulty reasoning, and media manipulation.",
+    canonicalUrl: "https://gamesforthinkers.org/social-studies",
+    imageKey: "socialStudies",
+    type: "website",
+});
 
 
 export default function SocialStudiesPage() {

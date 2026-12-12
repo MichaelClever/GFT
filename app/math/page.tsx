@@ -4,25 +4,16 @@ import { ProductCard } from "@/components/shop/ProductCard";
 import { ProductDescriptionsAccordion } from "@/components/shop/ProductDescriptionsAccordion";
 import { RelatedResourcesStrip } from "@/components/marketing/RelatedResourcesStrip";
 import { getProductByHandle } from "@/lib/shopify/productMap";
-export const metadata: Metadata = {
-    title: "Educational Math Games & Math Strategy Games | Games For Thinkers",
-    description: "Explore EQUATIONS, ON-SETS and other educational math games for problem solving, arithmetic, algebra, classrooms, homeschool and advanced learners.",
-    alternates: {
-        canonical: "https://gamesforthinkers.org/math",
-    },
-    openGraph: {
-        title: "Educational Math Games & Math Strategy Games | Games For Thinkers",
-        description: "Explore EQUATIONS, ON-SETS and other educational math games for problem solving, arithmetic, algebra, classrooms, homeschool and advanced learners.",
-        url: "https://gamesforthinkers.org/math",
-        siteName: "Games For Thinkers",
-        type: "website",
-    },
-    twitter: {
-        card: "summary",
-        title: "Educational Math Games & Math Strategy Games | Games For Thinkers",
-        description: "Explore EQUATIONS, ON-SETS and other educational math games for problem solving, arithmetic, algebra, classrooms, homeschool and advanced learners.",
-    },
-};
+import { buildPageMetadata } from "@/lib/seo/metadata";
+
+export const metadata: Metadata = buildPageMetadata({
+    title: "EQUATIONS, ON-SETS & Academic Math Games | Games For Thinkers",
+    description:
+        "Explore EQUATIONS: The Game of Creative Mathematics, ON-SETS, and Real Numbers—academic math board games for arithmetic, set theory, algebra, and classrooms.",
+    canonicalUrl: "https://gamesforthinkers.org/math",
+    imageKey: "math",
+    type: "website",
+});
 
 
 export default function MathPage() {
