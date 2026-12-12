@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { products } from "@/lib/shopify/productMap";
+import { getCatalogEntryByShopifyHandle } from "@/lib/shopify/catalog";
 
 type CatalogEntryMeta = {
     summary: string;
@@ -173,6 +174,15 @@ export function ShopCatalogDirectory() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                         {products.map((product) => {
                             const meta = CATALOG_META[product.handle];
+                            const catalogEntry = getCatalogEntryByShopifyHandle(
+                                product.handle
+                            );
+                            const pilotHref = catalogEntry?.hasDedicatedPage
+                                ? `/products/${catalogEntry.slug}`
+                                : null;
+                            const pilotShortName =
+                                catalogEntry?.displayTitle.split(":")[0] ||
+                                product.title;
                             return (
                                 <article
                                     key={product.handle}
@@ -191,6 +201,14 @@ export function ShopCatalogDirectory() {
                                     </p>
                                     {meta && (
                                         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs md:text-sm font-cinzel">
+                                            {pilotHref && (
+                                                <Link
+                                                    href={pilotHref}
+                                                    className="text-[#f3e5ab] hover:text-white underline underline-offset-4 decoration-[#d4af37] font-bold transition-colors"
+                                                >
+                                                    View {pilotShortName} Product Details &rarr;
+                                                </Link>
+                                            )}
                                             <Link
                                                 href={meta.portalHref}
                                                 className="text-[#d4af37] hover:text-white underline underline-offset-4 decoration-[#8c6a1d] transition-colors"

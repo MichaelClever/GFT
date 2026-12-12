@@ -69,6 +69,8 @@ export default function MathPage() {
                             titlePopupText={eqProduct?.description}
                             shopifyMerchandiseId={eqProduct?.id}
                             price={eqProduct?.price}
+                            productHref="/products/equations"
+                            productLinkLabel="View EQUATIONS Product Details"
                         />
                     </div>
                     <div className="animate-in fade-in zoom-in slide-in-from-bottom-8 duration-700 delay-300 fill-mode-both">

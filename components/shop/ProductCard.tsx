@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useId } from 'react';
+import Link from 'next/link';
 import { AddToCartButton } from './AddToCartButton';
 import { ProductSelection, ProductVariant } from '@/lib/shopify/productMap';
 import { getProductDisplayTitle } from '@/lib/shopify/productDisplay';
@@ -19,9 +20,11 @@ interface ProductCardProps {
     hideInfoButtons?: boolean;
     variants?: ProductVariant[];
     imageLoading?: "eager" | "lazy";
+    productHref?: string;
+    productLinkLabel?: string;
 }
 
-export function ProductCard({ title, imageSrc, description, howToPlayVideoUrl, detailsVideoUrl, titlePopupText, shopifyMerchandiseId, requiresSelections, selections, price, hideInfoButtons, variants, imageLoading = "eager" }: ProductCardProps) {
+export function ProductCard({ title, imageSrc, description, howToPlayVideoUrl, detailsVideoUrl, titlePopupText, shopifyMerchandiseId, requiresSelections, selections, price, hideInfoButtons, variants, imageLoading = "eager", productHref, productLinkLabel }: ProductCardProps) {
     const controlId = useId();
     const getDisplayTitle = getProductDisplayTitle;
 
@@ -383,6 +386,18 @@ export function ProductCard({ title, imageSrc, description, howToPlayVideoUrl, d
                                 ))}
                             </div>
                         </div>
+
+                        {productHref && (
+                            <div className="bg-[#1a0f0a] border-t border-[#d4af37]/30 px-6 py-4 flex justify-center">
+                                <Link
+                                    href={productHref}
+                                    onClick={() => setIsTitlePopupOpen(false)}
+                                    className="font-cinzel text-sm md:text-base font-bold text-[#d4af37] hover:text-white underline underline-offset-4 decoration-[#8c6a1d] transition-colors"
+                                >
+                                    {productLinkLabel || `View ${title.split(/[:–-]/)[0].trim()} Product Page`} &rarr;
+                                </Link>
+                            </div>
+                        )}
 
                     </div>
                 </div>

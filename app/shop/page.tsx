@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { products, CATEGORIES } from "@/lib/shopify/productMap";
+import { getCatalogEntryByShopifyHandle } from "@/lib/shopify/catalog";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { ShopCatalogDirectory } from "@/components/shop/ShopCatalogDirectory";
 import { Navbar } from "@/components/layout/Navbar";
@@ -56,21 +57,32 @@ export default function ShopPage() {
                 </div>
             
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
-                    {filteredProducts.map((product, index) => (
-                        <ProductCard
-                            key={product.id}
-                            title={product.title}
-                            imageSrc={product.image}
-                            shopifyMerchandiseId={product.id}
-                            price={product.price}
-                            requiresSelections={product.requiresSelections}
-                            selections={product.selections}
-                            hideInfoButtons={true}
-                            titlePopupText={product.description}
-                            variants={product.variants}
-                            imageLoading={index < 3 ? "eager" : "lazy"}
-                        />
-                    ))}
+                    {filteredProducts.map((product, index) => {
+                        const catalogEntry = getCatalogEntryByShopifyHandle(product.handle);
+                        const pilotHref = catalogEntry?.hasDedicatedPage
+                            ? `/products/${catalogEntry.slug}`
+                            : undefined;
+                        const pilotLabel = pilotHref && catalogEntry
+                            ? `View ${catalogEntry.displayTitle.split(":")[0]} Product Details`
+                            : undefined;
+                        return (
+                            <ProductCard
+                                key={product.id}
+                                title={product.title}
+                                imageSrc={product.image}
+                                shopifyMerchandiseId={product.id}
+                                price={product.price}
+                                requiresSelections={product.requiresSelections}
+                                selections={product.selections}
+                                hideInfoButtons={true}
+                                titlePopupText={product.description}
+                                variants={product.variants}
+                                imageLoading={index < 3 ? "eager" : "lazy"}
+                                productHref={pilotHref}
+                                productLinkLabel={pilotLabel}
+                            />
+                        );
+                    })}
                 </div>
                 
                 {filteredProducts.length === 0 && (

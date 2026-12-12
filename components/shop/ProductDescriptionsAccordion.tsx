@@ -1,6 +1,8 @@
 import React from "react";
+import Link from "next/link";
 import { Product } from "@/lib/shopify/productMap";
 import { getProductDisplayTitle } from "@/lib/shopify/productDisplay";
+import { getCatalogEntryByShopifyHandle } from "@/lib/shopify/catalog";
 
 interface ProductDescriptionItem {
     product?: Product;
@@ -59,6 +61,14 @@ export function ProductDescriptionsAccordion({
                             attributedHeading.length > rawTitle.length
                                 ? attributedHeading
                                 : rawTitle;
+                        const catalogEntry = getCatalogEntryByShopifyHandle(
+                            product.handle
+                        );
+                        const pilotHref = catalogEntry?.hasDedicatedPage
+                            ? `/products/${catalogEntry.slug}`
+                            : null;
+                        const pilotShortName =
+                            catalogEntry?.displayTitle.split(":")[0] || rawTitle;
 
                         return (
                             <article
@@ -86,6 +96,16 @@ export function ProductDescriptionsAccordion({
                                             </p>
                                         ))}
                                 </div>
+                                {pilotHref && (
+                                    <div className="pt-1">
+                                        <Link
+                                            href={pilotHref}
+                                            className="inline-block font-cinzel text-xs md:text-sm font-bold text-[#d4af37] hover:text-white underline underline-offset-4 decoration-[#8c6a1d] transition-colors"
+                                        >
+                                            View {pilotShortName} Product Details &rarr;
+                                        </Link>
+                                    </div>
+                                )}
                             </article>
                         );
                     })}

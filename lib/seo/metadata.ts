@@ -70,6 +70,18 @@ export const OG_IMAGES = {
         height: 630,
         alt: "Games For Thinkers Research Library featuring five leather-bound research volumes on a wooden shelf",
     },
+    productEquations: {
+        url: "/og/products/equations.jpg",
+        width: 1200,
+        height: 630,
+        alt: "EQUATIONS: The Game of Creative Mathematics board game box, instruction book, cubes, playing mats, and hourglass by Layman E. Allen",
+    },
+    productWffNProof: {
+        url: "/og/products/wff-n-proof.jpg",
+        width: 1200,
+        height: 630,
+        alt: "WFF ’N PROOF: The Game of Modern Logic box set, playing mats, dice, and hourglass by Layman E. Allen",
+    },
 } as const;
 
 export type OgImageKey = keyof typeof OG_IMAGES;

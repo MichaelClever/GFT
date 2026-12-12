@@ -66,6 +66,8 @@ export default function LogicPage() {
                             titlePopupText={wffNProofProduct?.description}
                             shopifyMerchandiseId={wffNProofProduct?.id}
                             price={wffNProofProduct?.price}
+                            productHref="/products/wff-n-proof"
+                            productLinkLabel="View WFF ’N PROOF Product Details"
                         />
                     </div>
                     <div className="animate-in fade-in zoom-in slide-in-from-bottom-8 duration-700 delay-300 fill-mode-both">
