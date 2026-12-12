@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { ProductCard } from "@/components/shop/ProductCard";
+import { ProductDescriptionsAccordion } from "@/components/shop/ProductDescriptionsAccordion";
+import { RelatedResourcesStrip } from "@/components/marketing/RelatedResourcesStrip";
 import { getProductByHandle } from "@/lib/shopify/productMap";
 export const metadata: Metadata = {
     title: "Media Literacy & Propaganda Games | Games For Thinkers",
@@ -31,11 +33,14 @@ export default function SocialStudiesPage() {
             
             <div className="flex-1 flex flex-col items-center p-8 md:p-16 max-w-[90rem] mx-auto w-full">
                 {/* Header */}
-                <div className="text-center mb-[27px] md:mb-[43px]">
-                    <h1 className="font-cinzel text-4xl md:text-5xl lg:text-6xl font-bold text-[#f3e5ab] tracking-wider drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] mb-6">
+                <div className="text-center mb-6 md:mb-8">
+                    <h1 className="font-cinzel text-4xl md:text-5xl lg:text-6xl font-bold text-[#f3e5ab] tracking-wider drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] mb-3">
                         Social Studies Games
                     </h1>
-                    <div className="w-24 h-1 bg-[#d4af37] mx-auto rounded-full shadow-[0_0_10px_rgba(212,175,55,0.5)] mb-4"></div>
+                    <div className="w-24 h-1 bg-[#d4af37] mx-auto rounded-full shadow-[0_0_10px_rgba(212,175,55,0.5)] mb-3"></div>
+                    <p className="max-w-3xl mx-auto text-[#f1e5d1]/90 text-sm md:text-[0.98rem] leading-relaxed mb-3 px-2 drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
+                        Sharpen media literacy and critical evaluation with The PROPAGANDA Game, based on George Henry Moulds&rsquo;s book <em>Thinking Straighter</em>. Players learn to spot persuasion techniques and faulty reasoning across advertising, public relations, politics, and mass media—from hasty generalization and straw-man arguments to bandwagon appeals—before debating real-world examples of their own.
+                    </p>
                     
                     {/* Tooltip trigger */}
                     <div className="relative inline-block cursor-help group">
@@ -63,12 +68,31 @@ export default function SocialStudiesPage() {
                             imageSrc="/propagandagame.jpeg"
                             howToPlayVideoUrl="https://player.vimeo.com/video/78006063?share=copy&fl=sv&fe=ci&autoplay=1&muted=0"
                             detailsVideoUrl="https://player.vimeo.com/video/1193822541?share=copy&fl=sv&fe=ci&autoplay=1&muted=0"
-                            titlePopupText="The PROPAGANDA GAME: the hilarious but effective antidote for the daily barrage from advertising, public relations, politics and the mass media – all seeking to manipulate our attitudes and behavior. Inoculate yourself, your family and students by learning to identify the many blatant and subtle persuasion techniques used by professionals. Soon you’ll be seeing them everywhere and, in the process, learn to stand firmly outside their insidious grip.\n\nPROPAGANDA is a delightful, highly social game in which players first learn to identify techniques such as: prejudice, casual oversimplification, faulty analogy, tabloid and wishful thinking, hasty generalization, attacking a straw man, appeals to ignorance, emotion, flattery, pity, prestige, folksiness, joining the bandwagon and many, many more. Once players become adept at identifying the techniques exemplified in the humorous examples provided with the game, they graduate to the “expert” level where they gather and create their own examples from the real world or their imagination.\n\nThe PROPAGANDA GAME is a truly wonderful experience in which “who is right” is ultimately less important than the power of your arguments and the assessment of how convinced your fellow players are. Based on the book “Thinking Straighter” by George Henry Moulds, The PROPAGANDA GAME strikes a joyful blow for clearer social thinking."
+                            titlePopupText={propProduct?.description}
                             shopifyMerchandiseId={propProduct?.id}
                             price={propProduct?.price}
                         />
                     </div>
                 </div>
+
+                <ProductDescriptionsAccordion
+                    summaryLabel="Explore Our Game Descriptions"
+                    subtitle="Full description & author credits for The PROPAGANDA Game"
+                    items={[
+                        { product: propProduct, titleOverride: "THE PROPAGANDA GAME" },
+                    ]}
+                />
+
+                <RelatedResourcesStrip
+                    heading="Play Online & Explore Related Games"
+                    links={[
+                        { href: "/play-online", label: "Play The Propaganda Game Online", description: "free online edition" },
+                        { href: "/logic", label: "Logic Games" },
+                        { href: "/teachers", label: "Teachers & Classroom Sets" },
+                        { href: "/specials", label: "Bundles & Specials" },
+                        { href: "/shop", label: "Full Shop Catalog" },
+                    ]}
+                />
             </div>
         </main>
     );

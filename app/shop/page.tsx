@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { products, CATEGORIES } from "@/lib/shopify/productMap";
 import { ProductCard } from "@/components/shop/ProductCard";
+import { ShopCatalogDirectory } from "@/components/shop/ShopCatalogDirectory";
 import { Navbar } from "@/components/layout/Navbar";
 import { useCart } from "@/features/cart/cart-context";
 import { CartPreviewPanel } from "@/components/shop/CartPreviewPanel";
@@ -27,12 +29,17 @@ export default function ShopPage() {
             
             <div className="flex-1 w-full max-w-[1400px] mx-auto px-4 md:px-8 py-12 flex flex-col xl:flex-row gap-8 items-stretch">
                 <div className="flex-1 w-full">
-                <h1 className="text-4xl md:text-5xl font-cinzel-decorative font-bold text-[#f3e5ab] text-center mb-8 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+                <h1 className="text-4xl md:text-5xl font-cinzel-decorative font-bold text-[#f3e5ab] text-center mb-4 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
                     {getDynamicTitle()}
                 </h1>
 
+                <p className="max-w-3xl mx-auto text-center text-[#f1e5d1]/90 text-sm md:text-[0.98rem] leading-relaxed mb-6 px-2 drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
+                    Browse the complete Games For Thinkers catalog of educational board games, pocket puzzle kits, Classroom Sets, multi-game bundles, and Windows learning software across math, logic, language, scientific reasoning, and social studies. Filter by subject below, click any title for full details, or explore our{" "}
+                    <Link href="/specials" className="text-[#d4af37] hover:text-white underline underline-offset-4 decoration-[#8c6a1d] transition-colors">Specials</Link>.
+                </p>
+
                 {/* Category Filters */}
-                <div className="flex flex-wrap justify-center gap-3 mb-12">
+                <div className="flex flex-wrap justify-center gap-3 mb-8">
                     {CATEGORIES.map(category => (
                         <button
                             key={category}
@@ -73,6 +80,8 @@ export default function ShopPage() {
                         </p>
                     </div>
                 )}
+
+                <ShopCatalogDirectory />
                 </div>
                 
                 {/* Cart Preview Panel */}

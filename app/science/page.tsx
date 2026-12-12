@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { ProductCard } from "@/components/shop/ProductCard";
+import { ProductDescriptionsAccordion } from "@/components/shop/ProductDescriptionsAccordion";
+import { RelatedResourcesStrip } from "@/components/marketing/RelatedResourcesStrip";
 import { getProductByHandle } from "@/lib/shopify/productMap";
 export const metadata: Metadata = {
     title: "Scientific Reasoning & Science Games | Games For Thinkers",
@@ -31,11 +33,14 @@ export default function SciencePage() {
             
             <div className="flex-1 flex flex-col items-center p-8 md:p-16 max-w-[90rem] mx-auto w-full">
                 {/* Header */}
-                <div className="text-center mb-[27px] md:mb-[43px]">
-                    <h1 className="font-cinzel text-4xl md:text-5xl lg:text-6xl font-bold text-[#f3e5ab] tracking-wider drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] mb-6">
+                <div className="text-center mb-6 md:mb-8">
+                    <h1 className="font-cinzel text-4xl md:text-5xl lg:text-6xl font-bold text-[#f3e5ab] tracking-wider drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] mb-3">
                         Science Games
                     </h1>
-                    <div className="w-24 h-1 bg-[#d4af37] mx-auto rounded-full shadow-[0_0_10px_rgba(212,175,55,0.5)] mb-4"></div>
+                    <div className="w-24 h-1 bg-[#d4af37] mx-auto rounded-full shadow-[0_0_10px_rgba(212,175,55,0.5)] mb-3"></div>
+                    <p className="max-w-3xl mx-auto text-[#f1e5d1]/90 text-sm md:text-[0.98rem] leading-relaxed mb-3 px-2 drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
+                        Practice scientific inquiry and hypothesis testing with QUERIES &rsquo;N THEORIES: The Game of Science and Language. Across 13 progressive levels, players design coded transformational languages and construct critical queries to uncover hidden rules—simulating how scientists organize facts, test competing theories, and ask sharper questions.
+                    </p>
                     
                     {/* Tooltip trigger */}
                     <div className="relative inline-block cursor-help group">
@@ -63,12 +68,31 @@ export default function SciencePage() {
                             imageSrc="/qnt.jpeg"
                             howToPlayVideoUrl="https://player.vimeo.com/video/80637279?share=copy&fl=sv&fe=ci&autoplay=1&muted=0"
                             detailsVideoUrl="https://player.vimeo.com/video/1193810331?share=copy&fl=sv&fe=ci&autoplay=1&muted=0"
-                            titlePopupText="The ultimate scientific code breaking game, QUERIES ‘N THEORIES teaches players the intricacies of designing and decoding complex transformational languages by using the power of careful reasoning. The game starts when one player, the “native”, designs a secret coded language. Languages are defined by basic expressions – sequences of colored chips called “basic sentences”, and by transformational rules which allow certain sequences of chips to be replaced by others to create new expressions in the language. The job of the other players in the game, the “theorists”, is to try to decipher the pattern of the secret language by asking the native a series of “queries”. A query is a proposed sample expression. The native must confirm whether a proposed query expression can be created by the rules of the secret language or not. Careful analysis of the answers to these queries allows the theorists to design critical tests that will provide maximum information by eliminating competing possibilities for the rules of the secret language. The theorist who can correctly predict the behavior of the native’s language wins.\n\nQUERIES ‘N THEORIES is a powerful simulation of the kind of scientific reasoning used to probe the laws of nature. It develops the crucial skill of recognizing the right question to ask based on organizing, analyzing and synthesizing the patterns of known facts. Beginning games that use only a few basic sentences and rules and can be enjoyed by children. The advanced games in this 13-level series are marathons of challenging intellectual twists and turns that will keep intelligent adults fascinated for hours."
+                            titlePopupText={qntProduct?.description}
                             shopifyMerchandiseId={qntProduct?.id}
                             price={qntProduct?.price}
                         />
                     </div>
                 </div>
+
+                <ProductDescriptionsAccordion
+                    summaryLabel="Explore Our Game Descriptions"
+                    subtitle="Full description & author credits for QUERIES ’N THEORIES"
+                    items={[
+                        { product: qntProduct, titleOverride: "QUERIES 'N THEORIES - The Game of Science and Language" },
+                    ]}
+                />
+
+                <RelatedResourcesStrip
+                    heading="Continue Exploring Scientific Reasoning"
+                    links={[
+                        { href: "/play-online", label: "Play Online", description: "try Math Science Quest" },
+                        { href: "/research/games-gods-grades", label: "Games, Gods and Grades", description: "essay on QUERIES ’N THEORIES and scientific method" },
+                        { href: "/language", label: "Language Games" },
+                        { href: "/math", label: "Math Games" },
+                        { href: "/specials", label: "Bundles & Specials" },
+                    ]}
+                />
             </div>
         </main>
     );

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
+import { RelatedResourcesStrip } from "@/components/marketing/RelatedResourcesStrip";
 import Link from 'next/link';
 export const metadata: Metadata = {
     title: "Educational Games for Teachers & Schools | Games For Thinkers",
@@ -27,10 +28,19 @@ export default function TeachersPage() {
         <main className="relative w-full flex-1 flex flex-col font-lora">
             <Navbar />
             
-            <div className="flex-1 w-full max-w-[1400px] mx-auto px-6 py-12 flex flex-col gap-12 z-10 relative">
+            <div className="flex-1 w-full max-w-[1400px] mx-auto px-6 py-10 flex flex-col gap-10 z-10 relative">
                 
-                {/* Page Title */}
-                <h1 className="font-cinzel-decorative text-4xl md:text-5xl font-bold text-[#f3e5ab] drop-shadow-[0_4px_4px_rgba(0,0,0,0.9)] text-center mb-4">Teachers</h1>
+                {/* Page Title & Intro */}
+                <div className="text-center max-w-3xl mx-auto">
+                    <h1 className="font-cinzel-decorative text-4xl md:text-5xl font-bold text-[#f3e5ab] drop-shadow-[0_4px_4px_rgba(0,0,0,0.9)] mb-4">
+                        Educational Games for Teachers &amp; Classrooms
+                    </h1>
+                    <p className="text-[#f1e5d1]/95 text-sm sm:text-base md:text-[1.02rem] leading-relaxed drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
+                        Bring the WFF &rsquo;N PROOF Instructional Gaming Program into your school with Classroom Sets designed for tournaments of up to 36 students, free live personal demonstrations of Online EQUATIONS and Math Science Quest, and four introductory videos below. Explore our{" "}
+                        <Link href="/research" className="text-[#d4af37] hover:text-white underline underline-offset-4 decoration-[#8c6a1d] transition-colors">classroom research library</Link>{" "}
+                        to review published studies on achievement, attendance, and applied math skills.
+                    </p>
+                </div>
 
                 {/* Sign Up Section */}
                 <div className="flex flex-col md:flex-row items-center justify-center gap-8 bg-[#1a0f0a]/90 border-[3px] border-[#d4af37] p-8 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.8),inset_0_0_20px_rgba(0,0,0,0.9)] max-w-4xl mx-auto">
@@ -65,7 +75,7 @@ export default function TeachersPage() {
                 </div>
 
                 {/* 2x2 Video Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-5xl mx-auto mt-8 mb-24">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-5xl mx-auto mt-4 mb-6">
                     
                     {/* Video 1 (Top Left) - 72991094 */}
                     <div className="w-full aspect-video bg-[#1a0f0a] border-[3px] border-[#8c6a1d] rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.8)] overflow-hidden relative">
@@ -111,6 +121,20 @@ export default function TeachersPage() {
                         </iframe>
                     </div>
 
+                </div>
+
+                <div className="mb-16">
+                    <RelatedResourcesStrip
+                        heading="Classroom & Research Resources"
+                        links={[
+                            { href: "/research/summary-of-research", label: "Summary of Research", description: "published classroom studies" },
+                            { href: "/research/math-education-in-america", label: "Math Education in America", description: "teacher professional development essay" },
+                            { href: "/research/naked-math", label: "Naked Math" },
+                            { href: "/math", label: "Math Games & Classroom Sets" },
+                            { href: "/play-online", label: "Free Online Games" },
+                            { href: "/sign-up", label: "Free Live Webinar Demo" },
+                        ]}
+                    />
                 </div>
             </div>
         </main>

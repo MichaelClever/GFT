@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { ProductCard } from "@/components/shop/ProductCard";
+import { ProductDescriptionsAccordion } from "@/components/shop/ProductDescriptionsAccordion";
+import { RelatedResourcesStrip } from "@/components/marketing/RelatedResourcesStrip";
 import { getProductByHandle } from "@/lib/shopify/productMap";
 export const metadata: Metadata = {
     title: "Language Arts, Grammar & Word Games | Games For Thinkers",
@@ -32,11 +34,14 @@ export default function LanguagePage() {
             
             <div className="flex-1 flex flex-col items-center p-8 md:p-16 max-w-[90rem] mx-auto w-full">
                 {/* Header */}
-                <div className="text-center mb-[27px] md:mb-[43px]">
-                    <h1 className="font-cinzel text-4xl md:text-5xl lg:text-6xl font-bold text-[#f3e5ab] tracking-wider drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] mb-6">
+                <div className="text-center mb-6 md:mb-8">
+                    <h1 className="font-cinzel text-4xl md:text-5xl lg:text-6xl font-bold text-[#f3e5ab] tracking-wider drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] mb-3">
                         Language Games
                     </h1>
-                    <div className="w-24 h-1 bg-[#d4af37] mx-auto rounded-full shadow-[0_0_10px_rgba(212,175,55,0.5)] mb-4"></div>
+                    <div className="w-24 h-1 bg-[#d4af37] mx-auto rounded-full shadow-[0_0_10px_rgba(212,175,55,0.5)] mb-3"></div>
+                    <p className="max-w-3xl mx-auto text-[#f1e5d1]/90 text-sm md:text-[0.98rem] leading-relaxed mb-3 px-2 drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
+                        Build deeper mastery of spelling, vocabulary, grammar, and word structure through two resource allocation language games: LinguiSHTIK and ON-WORDS. Using the same evolving game format as EQUATIONS and WFF &rsquo;N PROOF, players progress from foundational spelling and sentence patterns to advanced intersecting word networks, phonetics, derivations, and player-designed rules.
+                    </p>
                     
                     {/* Tooltip trigger */}
                     <div className="relative inline-block cursor-help group">
@@ -64,7 +69,7 @@ export default function LanguagePage() {
                             imageSrc="/ling.jpeg"
                             howToPlayVideoUrl="https://player.vimeo.com/video/76225922?share=copy&fl=sv&fe=ci&autoplay=1&muted=0"
                             detailsVideoUrl="https://player.vimeo.com/video/1193793956?share=copy&fl=sv&fe=ci&autoplay=1&muted=0"
-                            titlePopupText="LinguiSHTIK is a multi-faceted resource allocation game focused on words, grammar and sentence structure. Players delve deeply into spelling, vocabulary, word functions, modern and traditional grammar, and the patterns and structure of sentences. Like other resource allocation games, LinguiSHITK can be played at many levels of sophistication from young children to intelligent adults. The complexity of the game is determined by the players, and the game graduates to the adventurous level in which players design new rules in each exciting and intriguing match."
+                            titlePopupText={lingProduct?.description}
                             shopifyMerchandiseId={lingProduct?.id}
                             price={lingProduct?.price}
                         />
@@ -75,12 +80,32 @@ export default function LanguagePage() {
                             imageSrc="/onwords.jpeg"
                             howToPlayVideoUrl="https://player.vimeo.com/video/78006062?share=copy&fl=sv&fe=ci&autoplay=1&muted=0"
                             detailsVideoUrl="https://player.vimeo.com/video/1193800361?share=copy&fl=sv&fe=ci&autoplay=1&muted=0"
-                            titlePopupText="ON-WORDS has many exciting game levels and covers a broad spectrum of sophistication from teaching spelling to elementary school children up to levels that will challenge a linguistic specialist or connoisseur of word puzzles. The basic game level reinforces spelling and vocabulary, and sharpens perception of unusual combinations of letters in written English. It increases discrimination of both the regularities and inconsistencies in English spelling. In advanced game levels, players explore evolving problems based on networks of intersecting words as in crosswords puzzles. In Adventurous ON-WORDS, the word network problems can include further constraints such as grammar, phonetics, derivations, inflections or virtually any aspect of words a player can imagine.\n\nON-WORDS gives players a powerful motivation to delve deeply into the structure, meanings, and history of words as well as spelling and its ingredients. ON-WORDS uses the same resource allocation game format found in EQUATIONS, WFF ‘N PROOF, ON-SETS and LinguiSHTIK, so players who know any of these other games can easily pick up ON-WORDS and let their imagination fly."
+                            titlePopupText={onWordsProduct?.description}
                             shopifyMerchandiseId={onWordsProduct?.id}
                             price={onWordsProduct?.price}
                         />
                     </div>
                 </div>
+
+                <ProductDescriptionsAccordion
+                    summaryLabel="Explore Our Game Descriptions"
+                    subtitle="Full descriptions & author credits for LinguiSHTIK and ON-WORDS"
+                    items={[
+                        { product: lingProduct, titleOverride: "LinguiSHTIK - A Creative Language Game" },
+                        { product: onWordsProduct, titleOverride: "ON-WORDS - The Game of Word Structures" },
+                    ]}
+                />
+
+                <RelatedResourcesStrip
+                    heading="Explore More Thinking Games"
+                    links={[
+                        { href: "/science", label: "Science Games", description: "QUERIES ’N THEORIES" },
+                        { href: "/social-studies", label: "Social Studies Games" },
+                        { href: "/math", label: "Math Games" },
+                        { href: "/logic", label: "Logic Games" },
+                        { href: "/specials", label: "Bundles & Specials" },
+                    ]}
+                />
             </div>
         </main>
     );

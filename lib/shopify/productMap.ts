@@ -69,7 +69,7 @@ export const products: Product[] = [
     price: "30.00",
     category: "Language",
     image: "/ling.jpeg",
-    description: "LinguiSHTIK is a multi-faceted resource allocation game focused on words, grammar and sentence structure. Players delve deeply into spelling, vocabulary, word functions, modern and traditional grammar, and the patterns and structure of sentences. Like other resource allocation games, LinguiSHITK can be played at many levels of sophistication from young children to intelligent adults. The complexity of the game is determined by the players, and the game graduates to the adventurous level in which players design new rules in each exciting and intriguing match."
+    description: "LinguiSHTIK is a multi-faceted resource allocation game focused on words, grammar and sentence structure. Players delve deeply into spelling, vocabulary, word functions, modern and traditional grammar, and the patterns and structure of sentences. Like other resource allocation games, LinguiSHTIK can be played at many levels of sophistication from young children to intelligent adults. The complexity of the game is determined by the players, and the game graduates to the adventurous level in which players design new rules in each exciting and intriguing match."
   },
   {
     id: "gid://shopify/ProductVariant/51294311743708",
@@ -195,7 +195,7 @@ export const products: Product[] = [
     price: "299.00",
     category: "Specials / Bundles",
     image: "/13game.jpeg",
-    description: "A complete library of thinking games and intellectual challenge. Regular retail price for this unique collection is $386. The library is available here at the special price of $299 – a savings of $87. Minds encountered by the master of this collection will never be the same.\nIncludes:\n\nEQUATIONS: The Game of Creative Mathematics (with “Learning to Play” DVD), WFF ‘N PROOF: The Game of Modern Logic, WFF: The Beginners Game of Modern Logic, ON-SETS: The Game of Set Theory, The PROPAGANDA Game, ON-WORDS: The Game of Word Structures, LinguiSHTIK: A Creative Language Game, QUERIES ‘N THEORIES: The Game of Science of Language, The REAL NUMBERS Game, The EQUATIONS Mastery Collection Software (The DIG Math Computer Program and EQUATIONS Challenge Matches), CONFIGURATIONS: Number Puzzles for All Ages, TAC-TICKLE: A Challenging Game of Pure Strategy, QUICK-SANE: An Intriguing Topological Puzzle."
+    description: "A complete library of thinking games and intellectual challenge. Regular retail price for this unique collection is $386. The library is available here at the special price of $299 – a savings of $87. Minds encountered by the master of this collection will never be the same.\nIncludes:\n\nEQUATIONS: The Game of Creative Mathematics (with “Learning to Play” DVD), WFF ‘N PROOF: The Game of Modern Logic, WFF: The Beginners Game of Modern Logic, ON-SETS: The Game of Set Theory, The PROPAGANDA Game, ON-WORDS: The Game of Word Structures, LinguiSHTIK: A Creative Language Game, QUERIES ‘N THEORIES: The Game of Science and Language, The REAL NUMBERS Game, The EQUATIONS Mastery Collection Software (The DIG Math Computer Program and EQUATIONS Challenge Matches), CONFIGURATIONS: Number Puzzles for All Ages, TAC-TICKLE: A Challenging Game of Pure Strategy, QUICK-SANE: An Intriguing Topological Puzzle."
   },
   {
     id: "gid://shopify/ProductVariant/51294315348188",

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { ProductCard } from "@/components/shop/ProductCard";
+import { ProductDescriptionsAccordion } from "@/components/shop/ProductDescriptionsAccordion";
+import { RelatedResourcesStrip } from "@/components/marketing/RelatedResourcesStrip";
 import { getProductByHandle } from "@/lib/shopify/productMap";
 export const metadata: Metadata = {
     title: "Educational Game Bundles & Specials | Games For Thinkers",
@@ -33,11 +35,14 @@ export default function SpecialsPage() {
             
             <div className="flex-1 flex flex-col items-center p-8 md:p-16 max-w-[90rem] mx-auto w-full">
                 {/* Header */}
-                <div className="text-center mb-[27px] md:mb-[43px]">
-                    <h1 className="font-cinzel text-4xl md:text-5xl lg:text-6xl font-bold text-[#f3e5ab] tracking-wider drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] mb-6">
-                        Specials
+                <div className="text-center mb-6 md:mb-8">
+                    <h1 className="font-cinzel text-4xl md:text-5xl lg:text-6xl font-bold text-[#f3e5ab] tracking-wider drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] mb-3">
+                        Educational Game Bundles &amp; Specials
                     </h1>
-                    <div className="w-24 h-1 bg-[#d4af37] mx-auto rounded-full shadow-[0_0_10px_rgba(212,175,55,0.5)] mb-4"></div>
+                    <div className="w-24 h-1 bg-[#d4af37] mx-auto rounded-full shadow-[0_0_10px_rgba(212,175,55,0.5)] mb-3"></div>
+                    <p className="max-w-3xl mx-auto text-[#f1e5d1]/90 text-sm md:text-[0.98rem] leading-relaxed mb-3 px-2 drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
+                        Save on multi-game assortments combining our core thinking games for families, schools, and lifelong learners. Choose any three featured games with the You Pick 3-Game Special, explore seven flagship games in the 7-Game Special, or collect the Complete 13-Game Thinkers Library—each discounted below individual retail pricing.
+                    </p>
                     
                     {/* Tooltip trigger */}
                     <div className="relative inline-block cursor-help group">
@@ -63,7 +68,7 @@ export default function SpecialsPage() {
                         <ProductCard 
                             title="You Pick 3-Game Special"
                             imageSrc="/3game.jpeg"
-                            titlePopupText="The U-Pick 3-game special allows you to order any three games from our site for the sale price of $79. You specify which three games you want in the drop down menu. They can be different games or 2 or 3 of the same game. This is our best special and very popular when one must choose between many good options."
+                            titlePopupText={pick3Product?.description}
                             shopifyMerchandiseId={pick3Product?.id}
                             price={pick3Product?.price}
                             requiresSelections={pick3Product?.requiresSelections}
@@ -74,7 +79,7 @@ export default function SpecialsPage() {
                         <ProductCard 
                             title="7-Game Special"
                             imageSrc="/7game.jpeg"
-                            titlePopupText="SAVE $46.00 on this special assortment of our most important and popular games. These revolutionary learning materials have brought joy and skyrocketing performance to significant areas of study. A $225.00 value for only $179.00.\nIncludes:\n\nEQUATIONS: The Game of Creative Mathematics (Deluxe version including “Learning to Play” DVD)\nWFF ‘N PROOF: The Game of Modern Logic, ON-SETS: The Game of Set Theory, ON-WORDS: The Game of Word Structures, LinguiSHTIK: A Creative Language Game, QUERIES ‘N THEORIES: The Game of Science and Language, and The PROPAGANDA Game\n\nFor 2 or more players Ages: 6 through adults"
+                            titlePopupText={pick7Product?.description}
                             shopifyMerchandiseId={pick7Product?.id}
                             price={pick7Product?.price}
                         />
@@ -83,12 +88,35 @@ export default function SpecialsPage() {
                         <ProductCard 
                             title="Complete 13-Game Thinkers Library"
                             imageSrc="/13game.jpeg"
-                            titlePopupText="A complete library of thinking games and intellectual challenge. Regular retail price for this unique collection is $386. The library is available here at the special price of $299 – a savings of $87. Minds encountered by the master of this collection will never be the same.\nIncludes:\n\nEQUATIONS: The Game of Creative Mathematics (with “Learning to Play” DVD), WFF ‘N PROOF: The Game of Modern Logic, WFF: The Beginners Game of Modern Logic, ON-SETS: The Game of Set Theory, The PROPAGANDA Game, ON-WORDS: The Game of Word Structures, LinguiSHTIK: A Creative Language Game, QUERIES ‘N THEORIES: The Game of Science of Language, The REAL NUMBERS Game, The EQUATIONS Mastery Collection Software (The DIG Math Computer Program and EQUATIONS Challenge Matches), CONFIGURATIONS: Number Puzzles for All Ages, TAC-TICKLE: A Challenging Game of Pure Strategy, QUICK-SANE: An Intriguing Topological Puzzle."
+                            titlePopupText={library14Product?.description}
                             shopifyMerchandiseId={library14Product?.id}
                             price={library14Product?.price}
                         />
                     </div>
                 </div>
+
+                <ProductDescriptionsAccordion
+                    summaryLabel="Explore Our Bundle Descriptions"
+                    subtitle="Full contents & savings details for all 3 Specials"
+                    items={[
+                        { product: pick3Product, titleOverride: "You Pick 3-Game Special" },
+                        { product: pick7Product, titleOverride: "7-Game Special" },
+                        { product: library14Product, titleOverride: "Complete 13-Game Thinkers Library" },
+                    ]}
+                />
+
+                <RelatedResourcesStrip
+                    heading="Explore Individual Subject Portals"
+                    links={[
+                        { href: "/math", label: "Math Games", description: "also includes Math Games Bundle & Classroom Sets" },
+                        { href: "/logic", label: "Logic Games" },
+                        { href: "/language", label: "Language Games" },
+                        { href: "/science", label: "Science Games" },
+                        { href: "/social-studies", label: "Social Studies Games" },
+                        { href: "/teachers", label: "Teachers" },
+                        { href: "/shop", label: "Full Shop Catalog" },
+                    ]}
+                />
             </div>
         </main>
     );
