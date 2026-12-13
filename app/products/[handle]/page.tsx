@@ -104,6 +104,28 @@ export default async function ProductPage({
               })
             : undefined;
 
+    const priceRange =
+        purchaseVariants && purchaseVariants.length > 1
+            ? {
+                  minPrice: verifiedProduct
+                      ? verifiedProduct.minPrice
+                      : Math.min(
+                            ...purchaseVariants.map((v) =>
+                                Number.parseFloat(v.price)
+                            )
+                        ).toFixed(2),
+                  maxPrice: verifiedProduct
+                      ? verifiedProduct.maxPrice
+                      : Math.max(
+                            ...purchaseVariants.map((v) =>
+                                Number.parseFloat(v.price)
+                            )
+                        ).toFixed(2),
+              }
+            : undefined;
+
+    const isDigitalProduct = verifiedProduct?.productType === "digital";
+
     // BreadcrumbList JSON-LD
     const breadcrumbStructuredData = {
         "@context": "https://schema.org",
@@ -162,24 +184,12 @@ export default async function ProductPage({
                     name: "Accelerated Learning Foundation",
                 },
             };
-        } else {
-            productStructuredData.offers = verifiedProduct.variants.map(
-                (v) => ({
-                    "@type": "Offer",
-                    name: `${entry.displayTitle} — ${v.title}`,
-                    url: canonicalUrl,
-                    priceCurrency: v.currencyCode,
-                    price: v.price,
-                    availability: v.availableForSale
-                        ? "https://schema.org/InStock"
-                        : "https://schema.org/OutOfStock",
-                    seller: {
-                        "@type": "Organization",
-                        name: "Accelerated Learning Foundation",
-                    },
-                })
-            );
         }
+        // Multi-variant products (e.g., Classroom Set with 6 game choices):
+        // Intentionally omit Offer / AggregateOffer markup because Google Search Central
+        // specifies AggregateOffer is not for product variants and full ProductGroup
+        // cannot be truthfully represented without variant SKUs/URLs or misusing schema.org/size.
+        // Truthful descriptive Product markup and BreadcrumbList remain intact.
     }
 
     const descriptionParagraphs = (product.description || "").split(
@@ -269,6 +279,11 @@ export default async function ProductPage({
                                 >
                                     {entry.portalLabel}
                                 </Link>
+                                {isDigitalProduct && (
+                                    <span className="text-xs font-cinzel font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#0e2233]/85 border border-[#4a7ba7] text-[#d4e8fa]">
+                                        Windows 10/11 Digital Download
+                                    </span>
+                                )}
                             </div>
 
                             <h1 className="font-cinzel text-3xl sm:text-4xl font-bold text-[#f3e5ab] drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] leading-tight">
@@ -292,6 +307,7 @@ export default async function ProductPage({
                                 defaultMerchandiseId={product.id}
                                 price={displayPrice}
                                 currencyCode={displayCurrency}
+                                priceRange={priceRange}
                                 availabilityState={availabilityState}
                                 variants={purchaseVariants}
                                 requiresSelections={product.requiresSelections}

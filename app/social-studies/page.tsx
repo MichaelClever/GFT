@@ -62,6 +62,8 @@ export default function SocialStudiesPage() {
                             titlePopupText={propProduct?.description}
                             shopifyMerchandiseId={propProduct?.id}
                             price={propProduct?.price}
+                            productHref="/products/the-propaganda-game"
+                            productLinkLabel="View The Propaganda Game Product Details"
                         />
                     </div>
                 </div>

@@ -62,6 +62,8 @@ export default function SciencePage() {
                             titlePopupText={qntProduct?.description}
                             shopifyMerchandiseId={qntProduct?.id}
                             price={qntProduct?.price}
+                            productHref="/products/queries-n-theories"
+                            productLinkLabel="View QUERIES ’N THEORIES Product Details"
                         />
                     </div>
                 </div>

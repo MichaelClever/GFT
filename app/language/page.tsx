@@ -63,6 +63,8 @@ export default function LanguagePage() {
                             titlePopupText={lingProduct?.description}
                             shopifyMerchandiseId={lingProduct?.id}
                             price={lingProduct?.price}
+                            productHref="/products/linguishtik"
+                            productLinkLabel="View LinguiSHTIK Product Details"
                         />
                     </div>
                     <div className="animate-in fade-in zoom-in slide-in-from-bottom-8 duration-700 delay-300 fill-mode-both">
@@ -74,6 +76,8 @@ export default function LanguagePage() {
                             titlePopupText={onWordsProduct?.description}
                             shopifyMerchandiseId={onWordsProduct?.id}
                             price={onWordsProduct?.price}
+                            productHref="/products/on-words"
+                            productLinkLabel="View ON-WORDS Product Details"
                         />
                     </div>
                 </div>

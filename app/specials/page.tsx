@@ -64,6 +64,8 @@ export default function SpecialsPage() {
                             price={pick3Product?.price}
                             requiresSelections={pick3Product?.requiresSelections}
                             selections={pick3Product?.selections}
+                            productHref="/products/you-pick-3-game-special"
+                            productLinkLabel="View You Pick 3 Game Special Details"
                         />
                     </div>
                     <div className="animate-in fade-in zoom-in slide-in-from-bottom-8 duration-700 delay-300 fill-mode-both">
@@ -73,6 +75,8 @@ export default function SpecialsPage() {
                             titlePopupText={pick7Product?.description}
                             shopifyMerchandiseId={pick7Product?.id}
                             price={pick7Product?.price}
+                            productHref="/products/7-game-special"
+                            productLinkLabel="View 7-Game Special Product Details"
                         />
                     </div>
                     <div className="animate-in fade-in zoom-in slide-in-from-bottom-8 duration-700 delay-500 fill-mode-both">

@@ -77,6 +77,8 @@ export default function LogicPage() {
                             titlePopupText={wffProduct?.description}
                             shopifyMerchandiseId={wffProduct?.id}
                             price={wffProduct?.price}
+                            productHref="/products/wff"
+                            productLinkLabel="View WFF Beginners Game Product Details"
                         />
                     </div>
                     <div className="animate-in fade-in zoom-in slide-in-from-bottom-8 duration-700 delay-500 fill-mode-both">
@@ -87,6 +89,8 @@ export default function LogicPage() {
                             titlePopupText={tacTickleProduct?.description}
                             shopifyMerchandiseId={tacTickleProduct?.id}
                             price={tacTickleProduct?.price}
+                            productHref="/products/tac-tickle"
+                            productLinkLabel="View TAC-TICKLE Product Details"
                         />
                     </div>
                     <div className="animate-in fade-in zoom-in slide-in-from-bottom-8 duration-700 delay-700 fill-mode-both">
@@ -97,6 +101,8 @@ export default function LogicPage() {
                             titlePopupText={qwikSaneProduct?.description}
                             shopifyMerchandiseId={qwikSaneProduct?.id}
                             price={qwikSaneProduct?.price}
+                            productHref="/products/qwik-sane"
+                            productLinkLabel="View QWIK-SANE Product Details"
                         />
                     </div>
                     <div className="animate-in fade-in zoom-in slide-in-from-bottom-8 duration-700 delay-900 fill-mode-both">
@@ -107,6 +113,8 @@ export default function LogicPage() {
                             titlePopupText={configurationsProduct?.description}
                             shopifyMerchandiseId={configurationsProduct?.id}
                             price={configurationsProduct?.price}
+                            productHref="/products/configurations"
+                            productLinkLabel="View CONFIGURATIONS Product Details"
                         />
                     </div>
                 </div>

@@ -82,6 +82,8 @@ export default function MathPage() {
                             titlePopupText={onSetsProduct?.description}
                             shopifyMerchandiseId={onSetsProduct?.id}
                             price={onSetsProduct?.price}
+                            productHref="/products/on-sets"
+                            productLinkLabel="View ON-SETS Product Details"
                         />
                     </div>
                     <div className="animate-in fade-in zoom-in slide-in-from-bottom-8 duration-700 delay-500 fill-mode-both">
@@ -92,6 +94,8 @@ export default function MathPage() {
                             titlePopupText={realProduct?.description}
                             shopifyMerchandiseId={realProduct?.id}
                             price={realProduct?.price}
+                            productHref="/products/real-numbers"
+                            productLinkLabel="View The Real Numbers Game Product Details"
                         />
                     </div>
                     
@@ -103,6 +107,8 @@ export default function MathPage() {
                             titlePopupText={mathBundleProduct?.description}
                             shopifyMerchandiseId={mathBundleProduct?.id}
                             price={mathBundleProduct?.price}
+                            productHref="/products/math-games-bundle"
+                            productLinkLabel="View Math Games Bundle Product Details"
                         />
                     </div>
                     <div className="animate-in fade-in zoom-in slide-in-from-bottom-8 duration-700 delay-300 fill-mode-both">
@@ -113,6 +119,8 @@ export default function MathPage() {
                             shopifyMerchandiseId={classProduct?.id}
                             price={classProduct?.price}
                             variants={classProduct?.variants}
+                            productHref="/products/classroom-set"
+                            productLinkLabel="View Classroom Set Product Details"
                         />
                     </div>
                     <div className="animate-in fade-in zoom-in slide-in-from-bottom-8 duration-700 delay-500 fill-mode-both">
@@ -132,6 +140,8 @@ export default function MathPage() {
                             titlePopupText={eqMasteryDigitalProduct?.description}
                             shopifyMerchandiseId={eqMasteryDigitalProduct?.id}
                             price={eqMasteryDigitalProduct?.price}
+                            productHref="/products/equations-mastery-collection-windows-digital-download"
+                            productLinkLabel="View EQUATIONS Mastery Windows Download Details"
                         />
                     </div>
                     
@@ -143,6 +153,8 @@ export default function MathPage() {
                             titlePopupText={geometryProduct?.description}
                             shopifyMerchandiseId={geometryProduct?.id}
                             price={geometryProduct?.price}
+                            productHref="/products/the-geometry-of-incidence"
+                            productLinkLabel="View The Geometry of Incidence Details"
                         />
                     </div>
                 </div>

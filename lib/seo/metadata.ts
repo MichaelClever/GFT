@@ -82,6 +82,102 @@ export const OG_IMAGES = {
         height: 630,
         alt: "WFF ’N PROOF: The Game of Modern Logic box set, playing mats, dice, and hourglass by Layman E. Allen",
     },
+    productOnSets: {
+        url: "/og/products/on-sets.jpg",
+        width: 1200,
+        height: 630,
+        alt: "ON-SETS: The Game of Set Theory box, instruction booklet, cubes, playing mats, cards, and hourglass",
+    },
+    productRealNumbers: {
+        url: "/og/products/real-numbers.jpg",
+        width: 1200,
+        height: 630,
+        alt: "The Real Numbers Game pocket math kit, dice, and playing mat on a library table",
+    },
+    productGeometryOfIncidence: {
+        url: "/og/products/the-geometry-of-incidence.jpg",
+        width: 1200,
+        height: 630,
+        alt: "The Geometry of Incidence projective geometry book displayed on a wooden study table",
+    },
+    productEquationsMasteryWindows: {
+        url: "/og/products/equations-mastery-collection-windows-digital-download.jpg",
+        width: 1200,
+        height: 630,
+        alt: "EQUATIONS Mastery Collection Windows Digital Download menu showing DIG Math and Challenge Matches software",
+    },
+    productWff: {
+        url: "/og/products/wff.jpg",
+        width: 1200,
+        height: 630,
+        alt: "WFF: The Beginners Game of Modern Logic pocket kit, instruction booklet, and cubes",
+    },
+    productQwikSane: {
+        url: "/og/products/qwik-sane.jpg",
+        width: 1200,
+        height: 630,
+        alt: "QWIK-SANE topological solitaire puzzle boxes and lettered cubes on a desk",
+    },
+    productTacTickle: {
+        url: "/og/products/tac-tickle.jpg",
+        width: 1200,
+        height: 630,
+        alt: "TAC-TICKLE pocket pure strategy game with molded playing board, colored cubes, and booklet",
+    },
+    productConfigurations: {
+        url: "/og/products/configurations.jpg",
+        width: 1200,
+        height: 630,
+        alt: "CONFIGURATIONS geometric solitaire puzzles board, pieces, and booklets on a study desk",
+    },
+    productLinguiShtik: {
+        url: "/og/products/linguishtik.jpg",
+        width: 1200,
+        height: 630,
+        alt: "LinguiSHTIK: A Creative Language Game box, booklet, letter cubes, and playing mat",
+    },
+    productOnWords: {
+        url: "/og/products/on-words.jpg",
+        width: 1200,
+        height: 630,
+        alt: "ON-WORDS: The Game of Word Structures box, booklet, playing mat, and letter cubes",
+    },
+    productQueriesNTheories: {
+        url: "/og/products/queries-n-theories.jpg",
+        width: 1200,
+        height: 630,
+        alt: "QUERIES ’N THEORIES: The Game of Science and Language box, colored chips, query mats, and booklet",
+    },
+    productPropagandaGame: {
+        url: "/og/products/the-propaganda-game.jpg",
+        width: 1200,
+        height: 630,
+        alt: "The Propaganda Game box, booklets, game board, and cards on a wooden desk",
+    },
+    productClassroomSet: {
+        url: "/og/products/classroom-set.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Games For Thinkers Classroom Set 36-student tournament box with 12 game sets, mats, timers, and manuals",
+    },
+    product7GameSpecial: {
+        url: "/og/products/7-game-special.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Games For Thinkers 7-Game Special featuring seven flagship academic board game boxes",
+    },
+    productYouPick3: {
+        url: "/og/products/you-pick-3-game-special.jpg",
+        width: 1200,
+        height: 630,
+        alt: "You Pick 3 Game Special custom 3-game academic board game bundle display",
+    },
+    productMathGamesBundle: {
+        url: "/og/products/math-games-bundle.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Math Games Bundle featuring EQUATIONS, ON-SETS, and The Real Numbers Game",
+    },
 } as const;
 
 export type OgImageKey = keyof typeof OG_IMAGES;

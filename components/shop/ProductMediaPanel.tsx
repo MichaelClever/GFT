@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 
 interface ProductMediaPanelProps {
     title: string;
@@ -29,6 +30,10 @@ export function ProductMediaPanel({
             setModalMounted(false);
             return;
         }
+
+        const prevOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+
         const timer = setTimeout(() => setModalMounted(true), 10);
         const onKeyDown = (e: KeyboardEvent) => {
             if (e.key === "Escape") {
@@ -40,10 +45,12 @@ export function ProductMediaPanel({
         return () => {
             clearTimeout(timer);
             window.removeEventListener("keydown", onKeyDown);
+            document.body.style.overflow = prevOverflow;
         };
     }, [anyModalOpen]);
 
     const hasVideos = Boolean(detailsVideoUrl || howToPlayVideoUrl);
+    const canPortal = typeof document !== "undefined";
 
     return (
         <div className="flex flex-col gap-4">
@@ -106,22 +113,33 @@ export function ProductMediaPanel({
                 </div>
             )}
 
-            {/* Image Lightbox Modal */}
-            {isLightboxOpen && (
-                <div
-                    role="dialog"
-                    aria-modal="true"
-                    aria-label={`${title} enlarged image`}
-                    className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 lg:p-12"
-                >
+            {/* Image Lightbox Modal — Portaled to document.body above sticky Navbar (z-90) */}
+            {canPortal &&
+                isLightboxOpen &&
+                createPortal(
                     <div
-                        className={`absolute inset-0 bg-black/95 backdrop-blur-md cursor-pointer transition-opacity duration-500 ease-in-out ${
-                            modalMounted ? "opacity-100" : "opacity-0"
-                        }`}
-                        onClick={() => setIsLightboxOpen(false)}
-                    />
-                    <div className="relative z-10 w-full h-full flex items-center justify-center pointer-events-none">
-                        <div className="relative w-full h-full max-w-6xl flex items-center justify-center">
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={`${title} enlarged image`}
+                        className="fixed inset-0 z-[200] flex items-center justify-center p-4 sm:p-8 lg:p-12 overflow-hidden"
+                    >
+                        <div
+                            className={`absolute inset-0 bg-black/95 backdrop-blur-md cursor-pointer transition-opacity duration-500 ease-in-out ${
+                                modalMounted ? "opacity-100" : "opacity-0"
+                            }`}
+                            onClick={() => setIsLightboxOpen(false)}
+                        />
+                        <button
+                            type="button"
+                            aria-label="Close enlarged image"
+                            onClick={() => setIsLightboxOpen(false)}
+                            className={`fixed top-4 right-4 sm:top-6 sm:right-6 z-[210] w-12 h-12 bg-[#1a0f0a] border-2 border-[#d4af37] text-[#d4af37] rounded-full flex items-center justify-center text-2xl font-bold hover:bg-[#d4af37] hover:text-black transition-all duration-300 shadow-[0_0_30px_rgba(212,175,55,0.4)] cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fdf5d3] ${
+                                modalMounted ? "opacity-100" : "opacity-0"
+                            }`}
+                        >
+                            ✕
+                        </button>
+                        <div className="relative z-[205] w-full h-full max-w-6xl flex items-center justify-center pointer-events-none pt-10 sm:pt-0">
                             <img
                                 src={imageSrc}
                                 alt={title}
@@ -131,37 +149,38 @@ export function ProductMediaPanel({
                                         : "scale-95 opacity-0"
                                 }`}
                             />
-                            <button
-                                type="button"
-                                aria-label="Close enlarged image"
-                                onClick={() => setIsLightboxOpen(false)}
-                                className={`absolute top-2 right-2 md:top-0 md:right-0 w-12 h-12 bg-[#1a0f0a] border-2 border-[#d4af37] text-[#d4af37] rounded-full flex items-center justify-center text-2xl font-bold hover:bg-[#d4af37] hover:text-black transition-all duration-300 pointer-events-auto shadow-[0_0_30px_rgba(212,175,55,0.4)] cursor-pointer ${
-                                    modalMounted ? "opacity-100" : "opacity-0"
-                                }`}
-                            >
-                                ✕
-                            </button>
                         </div>
-                    </div>
-                </div>
-            )}
+                    </div>,
+                    document.body
+                )}
 
-            {/* Video Lightbox Modal */}
-            {activeVideo && (
-                <div
-                    role="dialog"
-                    aria-modal="true"
-                    aria-label={activeVideo.label}
-                    className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 lg:p-12"
-                >
+            {/* Video Lightbox Modal — Portaled to document.body above sticky Navbar (z-90) */}
+            {canPortal &&
+                activeVideo &&
+                createPortal(
                     <div
-                        className={`absolute inset-0 bg-black/95 backdrop-blur-md cursor-pointer transition-opacity duration-500 ease-in-out ${
-                            modalMounted ? "opacity-100" : "opacity-0"
-                        }`}
-                        onClick={() => setActiveVideo(null)}
-                    />
-                    <div className="relative z-10 w-full h-full flex items-center justify-center pointer-events-none">
-                        <div className="relative w-full max-w-5xl aspect-video flex items-center justify-center">
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={activeVideo.label}
+                        className="fixed inset-0 z-[200] flex items-center justify-center p-4 sm:p-8 lg:p-12 overflow-hidden"
+                    >
+                        <div
+                            className={`absolute inset-0 bg-black/95 backdrop-blur-md cursor-pointer transition-opacity duration-500 ease-in-out ${
+                                modalMounted ? "opacity-100" : "opacity-0"
+                            }`}
+                            onClick={() => setActiveVideo(null)}
+                        />
+                        <button
+                            type="button"
+                            aria-label="Close video modal"
+                            onClick={() => setActiveVideo(null)}
+                            className={`fixed top-4 right-4 sm:top-6 sm:right-6 z-[210] w-12 h-12 bg-[#1a0f0a] border-2 border-[#d4af37] text-[#d4af37] rounded-full flex items-center justify-center text-2xl font-bold hover:bg-[#d4af37] hover:text-black transition-all duration-300 shadow-[0_0_30px_rgba(212,175,55,0.4)] cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fdf5d3] ${
+                                modalMounted ? "opacity-100" : "opacity-0"
+                            }`}
+                        >
+                            ✕
+                        </button>
+                        <div className="relative z-[205] w-full max-w-5xl aspect-video flex items-center justify-center pointer-events-none">
                             <iframe
                                 src={activeVideo.url}
                                 title={activeVideo.label}
@@ -174,20 +193,10 @@ export function ProductMediaPanel({
                                 allow="autoplay; fullscreen; picture-in-picture"
                                 allowFullScreen
                             />
-                            <button
-                                type="button"
-                                aria-label="Close video modal"
-                                onClick={() => setActiveVideo(null)}
-                                className={`absolute -top-12 right-0 md:-top-6 md:-right-12 w-12 h-12 bg-[#1a0f0a] border-2 border-[#d4af37] text-[#d4af37] rounded-full flex items-center justify-center text-2xl font-bold hover:bg-[#d4af37] hover:text-black transition-all duration-300 pointer-events-auto shadow-[0_0_30px_rgba(212,175,55,0.4)] cursor-pointer ${
-                                    modalMounted ? "opacity-100" : "opacity-0"
-                                }`}
-                            >
-                                ✕
-                            </button>
                         </div>
-                    </div>
-                </div>
-            )}
+                    </div>,
+                    document.body
+                )}
         </div>
     );
 }
