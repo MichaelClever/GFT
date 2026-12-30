@@ -28,7 +28,7 @@ export function Footer() {
                         <a href="mailto:enswell@gmail.com" className="text-[#f1e5d1] hover:text-white transition-colors">enswell@gmail.com</a>
                     </p>
                     <p className="text-[#f1e5d1]">
-                        Phones: <a href="tel:641-954-5443" className="hover:text-white transition-colors">641-954-5443</a>, <a href="tel:800-289-2377" className="hover:text-white transition-colors">800-289-2377</a>
+                        Phone: <a href="tel:+16419192466" className="hover:text-white transition-colors">641-919-2466</a>
                     </p>
                     <p className="mt-4 text-[#a87d21] leading-snug">
                         Accelerated Learning Foundation<br />
