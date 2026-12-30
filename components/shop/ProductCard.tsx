@@ -170,15 +170,15 @@ export function ProductCard({ title, imageSrc, description, howToPlayVideoUrl, d
                 {/* Buttons Container */}
                 <div className="flex flex-col space-y-4 mt-auto">
                     {!hideInfoButtons && (
-                        <div className="grid grid-cols-2 gap-4">
+                        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7.5rem),1fr))] gap-2">
                             <button 
-                                className={`py-3 px-4 bg-[#1a0f0a] border border-[#d4af37] text-[#d4af37] font-bold rounded hover:bg-[#d4af37]/20 transition-colors shadow-inner text-sm md:text-base border-b-2 tracking-wide ${!detailsVideoUrl ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
+                                className={`py-3 px-1 [overflow-wrap:anywhere] bg-[#1a0f0a] border border-[#d4af37] text-[#d4af37] font-bold rounded hover:bg-[#d4af37]/20 transition-colors shadow-inner text-sm md:text-base border-b-2 tracking-wide ${!detailsVideoUrl ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
                                 onClick={() => { if (detailsVideoUrl) setIsDetailsVideoOpen(true); }}
                             >
                                 Introduction
                             </button>
                             <button 
-                                className={`py-3 px-4 bg-[#1a0f0a] border border-[#d4af37] text-[#d4af37] font-bold rounded hover:bg-[#d4af37]/20 transition-colors shadow-inner text-sm md:text-base border-b-2 tracking-wide ${!howToPlayVideoUrl ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
+                                className={`py-3 px-1 [overflow-wrap:anywhere] bg-[#1a0f0a] border border-[#d4af37] text-[#d4af37] font-bold rounded hover:bg-[#d4af37]/20 transition-colors shadow-inner text-sm md:text-base border-b-2 tracking-wide ${!howToPlayVideoUrl ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
                                 onClick={() => { if (howToPlayVideoUrl) setIsVideoOpen(true); }}
                             >
                                 How to Play
