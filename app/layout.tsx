@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     description: "Make Learning Fun",
     icons: {
         icon: {
-            url: "/thinker.webp",
+            url: "/thinker-right.webp",
             type: "image/webp",
         },
     },
