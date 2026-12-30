@@ -1,6 +1,6 @@
 export function VideoGrid() {
     return (
-        <section className="w-full max-w-[1400px] mx-auto px-6 z-10 relative pb-24">
+        <section className="w-full max-w-[1400px] mx-auto px-6 z-10 relative pb-10">
             <div className="flex flex-col md:flex-row gap-8 justify-center items-center">
                 
                 {/* Video 1 */}

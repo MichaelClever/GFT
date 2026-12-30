@@ -38,10 +38,12 @@ export default function Home() {
                 <div className="flex-1 h-[3px] bg-gradient-to-l from-transparent via-black to-black shadow-[0_0_12px_rgba(255,255,255,0.15)] rounded-full"></div>
             </div>
 
+            <VideoGrid />
+
             {/* Concise Site Introduction & Semantic H1 */}
             <section className="w-full max-w-[1000px] mx-auto px-6 mb-10 z-10 relative">
                 <div className="bg-[#1a0f0a]/85 border-2 border-[#8c6a1d] rounded-xl px-6 py-6 md:px-10 md:py-7 shadow-[0_8px_30px_rgba(0,0,0,0.75)] text-center">
-                    <h1 className="font-cinzel-decorative text-2xl sm:text-3xl md:text-[2rem] font-bold text-[#f3e5ab] tracking-wide drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] mb-3">
+                    <h1 className="font-cinzel-decorative text-[clamp(1.25rem,2.95vw,1.625rem)] leading-snug text-balance font-bold text-[#f3e5ab] tracking-wide drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] mb-3">
                         Educational Board Games for Critical Thinking
                     </h1>
                     <div className="w-20 h-[2px] bg-[#d4af37] mx-auto opacity-75 mb-4"></div>
@@ -59,8 +61,6 @@ export default function Home() {
                 </div>
             </section>
 
-            <VideoGrid />
-            
             {/* Attractive Divider */}
             <div className="w-full flex justify-center items-center py-8 px-4 opacity-80 max-w-[1000px] mx-auto">
                 <div className="flex-1 h-[3px] bg-gradient-to-r from-transparent via-black to-black shadow-[0_0_12px_rgba(255,255,255,0.2)] rounded-full"></div>
