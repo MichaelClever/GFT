@@ -21,9 +21,8 @@ export function ProductMediaPanel({
     const [activeVideo, setActiveVideo] = useState<{
         url: string;
         label: string;
-        isIntro: boolean;
     } | null>(null);
-    const introRef = React.useCallback((frame: HTMLIFrameElement | null) =>
+    const videoRef = React.useCallback((frame: HTMLIFrameElement | null) =>
         watchVimeoEnd(frame, () => setActiveVideo(null)), []);
     const [modalMounted, setModalMounted] = useState(false);
 
@@ -92,7 +91,6 @@ export function ProductMediaPanel({
                             onClick={() =>
                                 setActiveVideo({
                                     url: detailsVideoUrl,
-                                    isIntro: true,
                                     label: `${title} — Introduction Video`,
                                 })
                             }
@@ -107,7 +105,6 @@ export function ProductMediaPanel({
                             onClick={() =>
                                 setActiveVideo({
                                     url: howToPlayVideoUrl,
-                                    isIntro: false,
                                     label: `${title} — How to Play Video`,
                                 })
                             }
@@ -188,7 +185,7 @@ export function ProductMediaPanel({
                         </button>
                         <div className="relative z-[205] w-full max-w-5xl aspect-video flex items-center justify-center pointer-events-none">
                             <iframe
-                                ref={activeVideo.isIntro ? introRef : undefined}
+                                ref={videoRef}
                                 src={activeVideo.url}
                                 title={activeVideo.label}
                                 className={`w-full h-full pointer-events-auto rounded shadow-[0_0_80px_rgba(212,175,55,0.25)] ring-1 ring-[#8c6a1d]/50 transition-all duration-500 ease-out transform ${
