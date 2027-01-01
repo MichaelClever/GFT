@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useId } from 'react';
+import { watchVimeoEnd } from './watchVimeoEnd';
 import Link from 'next/link';
 import { AddToCartButton } from './AddToCartButton';
 import { ProductSelection, ProductVariant } from '@/lib/shopify/productMap';
@@ -31,6 +32,8 @@ export function ProductCard({ title, imageSrc, description, howToPlayVideoUrl, d
     const [isLightboxOpen, setIsLightboxOpen] = useState(false);
     const [isVideoOpen, setIsVideoOpen] = useState(false);
     const [isDetailsVideoOpen, setIsDetailsVideoOpen] = useState(false);
+    const introRef = React.useCallback((frame: HTMLIFrameElement | null) =>
+        watchVimeoEnd(frame, () => setIsDetailsVideoOpen(false)), []);
     const [isTitlePopupOpen, setIsTitlePopupOpen] = useState(false);
     const [lightboxMounted, setLightboxMounted] = useState(false);
     const [quantity, setQuantity] = useState<number | string>(1);
@@ -333,7 +336,8 @@ export function ProductCard({ title, imageSrc, description, howToPlayVideoUrl, d
                     <div className="relative z-10 w-full h-full flex items-center justify-center pointer-events-none">
                         <div className="relative w-full max-w-5xl aspect-video flex items-center justify-center">
                             <iframe 
-                                src={detailsVideoUrl} 
+                                ref={introRef}
+                                src={detailsVideoUrl}
                                 className={`w-full h-full pointer-events-auto rounded shadow-[0_0_80px_rgba(212,175,55,0.25)] ring-1 ring-[#8c6a1d]/50 transition-all duration-700 ease-out transform ${lightboxMounted ? "scale-100 opacity-100" : "scale-50 opacity-0"}`}
                                 frameBorder="0" 
                                 allow="autoplay; fullscreen; picture-in-picture" 
